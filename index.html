@@ -126,22 +126,24 @@ button:focus-visible {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 1.5rem;
+  gap: 1.25rem;
   min-height: 68px;
 }
 
 .brand {
   display: inline-flex;
   align-items: center;
-  gap: 0.65rem;
+  gap: 0.6rem;
   font-family: var(--font-display);
   font-weight: 700;
   letter-spacing: -0.02em;
+  min-width: 0;
 }
 
 .brand-mark {
   display: inline-grid;
   place-items: center;
+  flex-shrink: 0;
   width: 32px;
   height: 32px;
   border-radius: 6px;
@@ -152,10 +154,14 @@ button:focus-visible {
   font-weight: 600;
 }
 
+.brand-name {
+  white-space: nowrap;
+}
+
 .main-nav {
   display: flex;
   align-items: center;
-  gap: 1.75rem;
+  gap: 1.65rem;
   font-size: 0.9375rem;
   color: var(--ink-muted);
 }
@@ -171,20 +177,54 @@ button:focus-visible {
 .header-actions {
   display: flex;
   align-items: center;
-  gap: 0.75rem;
+  gap: 0.55rem;
+  flex-shrink: 0;
+}
+
+.lang-switch {
+  display: inline-flex;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+  overflow: hidden;
+}
+
+.lang-btn {
+  padding: 0.42rem 0.55rem;
+  border: none;
+  background: transparent;
+  color: var(--ink-muted);
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.lang-btn:hover {
+  color: var(--ink);
+}
+
+.lang-btn.is-active {
+  background: var(--accent);
+  color: #FFFFFF;
+}
+
+[data-theme="dark"] .lang-btn.is-active {
+  color: #0B1211;
 }
 
 .icon-btn {
   display: inline-flex;
   align-items: center;
-  gap: 0.4rem;
-  padding: 0.45rem 0.8rem;
+  gap: 0.35rem;
+  padding: 0.42rem 0.72rem;
   border: 1px solid var(--border);
   border-radius: var(--radius);
   background: var(--surface);
   color: var(--ink);
   font-family: var(--font-mono);
-  font-size: 0.8rem;
+  font-size: 0.78rem;
   cursor: pointer;
   transition: border-color 0.15s ease, background-color 0.15s ease;
 }
@@ -196,14 +236,15 @@ button:focus-visible {
 .nav-github {
   display: inline-flex;
   align-items: center;
-  gap: 0.3rem;
-  padding: 0.45rem 0.85rem;
+  gap: 0.25rem;
+  padding: 0.42rem 0.78rem;
   border-radius: var(--radius);
   background: var(--ink);
   color: var(--bg);
   font-family: var(--font-mono);
-  font-size: 0.8rem;
+  font-size: 0.78rem;
   font-weight: 500;
+  white-space: nowrap;
   transition: opacity 0.15s ease;
 }
 
@@ -800,6 +841,10 @@ button:focus-visible {
 
 /* Responsive */
 @media (max-width: 960px) {
+  .main-nav {
+    display: none;
+  }
+
   .metrics-ledger {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
@@ -817,17 +862,27 @@ button:focus-visible {
 }
 
 @media (max-width: 720px) {
-  .main-nav {
-    display: none;
-  }
-
-  .brand-name {
-    font-size: 0.92rem;
-    white-space: nowrap;
+  .container {
+    width: min(100% - 1.75rem, var(--max-w));
   }
 
   .header-inner {
-    gap: 0.75rem;
+    gap: 0.5rem;
+  }
+
+  .brand-name {
+    font-size: 0.85rem;
+  }
+
+  .lang-btn {
+    padding: 0.38rem 0.45rem;
+    font-size: 0.72rem;
+  }
+
+  .icon-btn,
+  .nav-github {
+    padding: 0.38rem 0.58rem;
+    font-size: 0.72rem;
   }
 
   .hero {
@@ -848,7 +903,14 @@ button:focus-visible {
     grid-template-columns: 1fr;
   }
 }
-  </style>
+
+@media (max-width: 410px) {
+  .brand-name {
+    display: none;
+  }
+}
+
+</style>
 
   <script type="application/ld+json">
   {
@@ -883,7 +945,7 @@ button:focus-visible {
   </script>
 </head>
 <body>
-  <a class="skip-link" href="#main-content">Skip to main content</a>
+  <a class="skip-link" href="#main-content" data-i18n="skip">Skip to main content</a>
 
   <header class="site-header" id="top">
     <div class="container header-inner">
@@ -893,13 +955,17 @@ button:focus-visible {
       </a>
 
       <nav class="main-nav" aria-label="Primary navigation">
-        <a href="#projects">Projects</a>
-        <a href="#engineering">Engineering</a>
-        <a href="#collectives">Collectives</a>
-        <a href="#contact">Contact</a>
+        <a href="#projects" data-i18n="nav.projects">Projects</a>
+        <a href="#engineering" data-i18n="nav.engineering">Engineering</a>
+        <a href="#collectives" data-i18n="nav.collectives">Collectives</a>
+        <a href="#contact" data-i18n="nav.contact">Contact</a>
       </nav>
 
       <div class="header-actions">
+        <div class="lang-switch" role="group" aria-label="Language selector">
+          <button type="button" class="lang-btn is-active" data-lang="en" aria-pressed="true">EN</button>
+          <button type="button" class="lang-btn" data-lang="fr" aria-pressed="false">FR</button>
+        </div>
         <button id="theme-toggle" class="icon-btn" type="button" aria-label="Switch color theme" aria-pressed="false" title="Toggle light / dark theme">
           <span class="theme-label" id="theme-label">Dark</span>
         </button>
@@ -914,35 +980,35 @@ button:focus-visible {
     <!-- Hero -->
     <section class="hero" aria-labelledby="hero-heading">
       <div class="container">
-        <p class="eyebrow">BAMAKO, MALI &middot; L3 AI ENGINEERING &middot; SAHELBRIDGE &amp; FARAFINALABS</p>
+        <p class="eyebrow" data-i18n="hero.eyebrow">BAMAKO, MALI &middot; L3 AI ENGINEERING &middot; SAHELBRIDGE &amp; FARAFINALABS</p>
         <h1 id="hero-heading">Ibrahim Modibo Tomota</h1>
-        <p class="hero-lead">
+        <p class="hero-lead" data-i18n="hero.lead">
           AI &amp; Edge Engineering student deploying intelligence under real hardware, energy, and offline constraints &mdash; from zero-heap TinyML on ESP32 microcontrollers and multi-algorithm Deep RL benchmarks to resilient full-stack systems.
         </p>
 
         <div class="hero-cta-row">
-          <a class="btn btn-primary" href="#projects">Explore Flagship Work</a>
-          <a class="btn btn-secondary" href="https://github.com/Tomota113" target="_blank" rel="noopener noreferrer">GitHub Profile &#8599;</a>
-          <a class="btn btn-ghost" href="https://www.linkedin.com/in/ibrahim-tomota-056756330" target="_blank" rel="noopener noreferrer">LinkedIn &#8599;</a>
-          <a class="btn btn-ghost" href="#contact">Get in Touch</a>
+          <a class="btn btn-primary" href="#projects" data-i18n="hero.cta.primary">Explore Flagship Work</a>
+          <a class="btn btn-secondary" href="https://github.com/Tomota113" target="_blank" rel="noopener noreferrer" data-i18n-html="hero.cta.github">GitHub Profile &#8599;</a>
+          <a class="btn btn-ghost" href="https://www.linkedin.com/in/ibrahim-tomota-056756330" target="_blank" rel="noopener noreferrer" data-i18n-html="hero.cta.linkedin">LinkedIn &#8599;</a>
+          <a class="btn btn-ghost" href="#contact" data-i18n="hero.cta.contact">Get in Touch</a>
         </div>
 
         <dl class="metrics-ledger" aria-label="Verified engineering highlights">
           <div class="ledger-item">
-            <dt>Deep RL &amp; Tabular Benchmarks</dt>
-            <dd><span class="ledger-value">11</span> Algorithms on 8 Unseen F1 Tracks</dd>
+            <dt data-i18n="ledger.1.label">Deep RL &amp; Tabular Benchmarks</dt>
+            <dd><span class="ledger-value">11</span> <span data-i18n="ledger.1.desc">Algorithms on 8 Unseen F1 Tracks</span></dd>
           </div>
           <div class="ledger-item">
-            <dt>Embedded Safety Cutoff</dt>
-            <dd><span class="ledger-value">&lt;100 ms</span> Zero-Heap ESP32 TinyML FSM</dd>
+            <dt data-i18n="ledger.2.label">Embedded Safety Cutoff</dt>
+            <dd><span class="ledger-value">&lt;100 ms</span> <span data-i18n="ledger.2.desc">Zero-Heap ESP32 TinyML FSM</span></dd>
           </div>
           <div class="ledger-item">
-            <dt>Automated Verification</dt>
-            <dd><span class="ledger-value">228+</span> C++, Python &amp; ASan/UBSan Tests</dd>
+            <dt data-i18n="ledger.3.label">Automated Verification</dt>
+            <dd><span class="ledger-value">228+</span> <span data-i18n="ledger.3.desc">C++, Python &amp; ASan/UBSan Tests</span></dd>
           </div>
           <div class="ledger-item">
-            <dt>Engineering Collectives</dt>
-            <dd><span class="ledger-value">2</span> SahelBridge &amp; FarafinaLabs</dd>
+            <dt data-i18n="ledger.4.label">Engineering Collectives</dt>
+            <dd><span class="ledger-value">2</span> <span data-i18n="ledger.4.desc">SahelBridge &amp; FarafinaLabs</span></dd>
           </div>
         </dl>
       </div>
@@ -953,20 +1019,20 @@ button:focus-visible {
       <div class="container">
         <div class="section-header">
           <div>
-            <p class="section-kicker">SELECTED PORTFOLIO</p>
-            <h2 id="projects-heading">Flagship &amp; Supporting Systems</h2>
+            <p class="section-kicker" data-i18n="projects.kicker">SELECTED PORTFOLIO</p>
+            <h2 id="projects-heading" data-i18n="projects.heading">Flagship &amp; Supporting Systems</h2>
           </div>
-          <p class="section-summary">
+          <p class="section-summary" data-i18n="projects.summary">
             Every project below ships with reproducible pipelines, measured baselines, or live interactive deployments.
           </p>
         </div>
 
         <div class="filter-bar" role="toolbar" aria-label="Filter projects by domain">
-          <button class="filter-btn is-active" type="button" data-filter="all" aria-pressed="true">All <span class="filter-count" id="count-all">10</span></button>
-          <button class="filter-btn" type="button" data-filter="edge" aria-pressed="false">Edge AI &amp; TinyML</button>
-          <button class="filter-btn" type="button" data-filter="ml" aria-pressed="false">ML &amp; Deep RL</button>
-          <button class="filter-btn" type="button" data-filter="fullstack" aria-pressed="false">Full-Stack &amp; Products</button>
-          <button class="filter-btn" type="button" data-filter="robotics" aria-pressed="false">Robotics &amp; NLP</button>
+          <button class="filter-btn is-active" type="button" data-filter="all" aria-pressed="true"><span data-i18n="filter.all">All</span> <span class="filter-count" id="count-all">10</span></button>
+          <button class="filter-btn" type="button" data-filter="edge" aria-pressed="false" data-i18n="filter.edge">Edge AI &amp; TinyML</button>
+          <button class="filter-btn" type="button" data-filter="ml" aria-pressed="false" data-i18n="filter.ml">ML &amp; Deep RL</button>
+          <button class="filter-btn" type="button" data-filter="fullstack" aria-pressed="false" data-i18n="filter.fullstack">Full-Stack &amp; Products</button>
+          <button class="filter-btn" type="button" data-filter="robotics" aria-pressed="false" data-i18n="filter.robotics">Robotics &amp; NLP</button>
           <span class="filter-status" id="filter-status" aria-live="polite">Showing 10 projects</span>
         </div>
 
@@ -974,14 +1040,14 @@ button:focus-visible {
           <!-- 01 -->
           <article class="project-card is-flagship" data-category="ml" data-project-id="f1-rl-lab">
             <div class="card-meta">
-              <span class="project-index">01 &middot; FLAGSHIP</span>
-              <span class="project-domain">Deep Reinforcement Learning</span>
+              <span class="project-index" data-i18n="p1.index">01 &middot; FLAGSHIP</span>
+              <span class="project-domain" data-i18n="p1.domain">Deep Reinforcement Learning</span>
             </div>
-            <h3>F1-RL Lab (Pilotage Autonome)</h3>
-            <p class="project-desc">
+            <h3 data-i18n="p1.title">F1-RL Lab (Pilotage Autonome)</h3>
+            <p class="project-desc" data-i18n="p1.desc">
               Systematic RL benchmark comparing 11 algorithms (PPO, SAC, TD3, TQC, DQN, QR-DQN, Deep SARSA, Deep MC &amp; tabular methods) against 2 classical baselines on 8 unseen real Formula 1 tracks under degrading tire grip.
             </p>
-            <p class="project-metric">
+            <p class="project-metric" data-i18n-html="p1.metric">
               <strong>Verified Result:</strong> PPO (&mu;-variable) completes 22/72 unseen F1 episodes vs 24/24 classical driver &mdash; honest analysis of sim-to-track generalization gaps.
             </p>
             <ul class="stack-list" aria-label="Technology stack">
@@ -992,11 +1058,11 @@ button:focus-visible {
               <li>React</li>
             </ul>
             <div class="card-actions">
-              <a class="card-link" href="https://github.com/Tomota113/Pilotage_autonome" target="_blank" rel="noopener noreferrer">Source Code &#8599;</a>
+              <a class="card-link" href="https://github.com/Tomota113/Pilotage_autonome" target="_blank" rel="noopener noreferrer" data-i18n-html="common.source">Source Code &#8599;</a>
               <button class="drawer-toggle" type="button" aria-expanded="false" aria-controls="details-f1-rl-lab">Architecture &amp; Findings</button>
             </div>
             <div class="card-drawer" id="details-f1-rl-lab" hidden>
-              <ul>
+              <ul data-i18n-html="p1.drawer">
                 <li><strong>Evaluation Split:</strong> Trained on 17 real circuits; zero-shot evaluation on 8 unseen F1 tracks converted from TUM FTM racetrack-database across grip levels &mu; &isin; {1.0, 0.8, 0.6}.</li>
                 <li><strong>Telemetry Replay Inspector:</strong> FastAPI + React interface visualizes trajectories, control throttle/steering signals, and per-step neural activations / Q-values.</li>
                 <li><strong>Key Insight:</strong> Domain-randomized grip (&mu; variable) doubles out-of-distribution robustness vs fixed-grip PPO (22/72 vs 11/72).</li>
@@ -1007,14 +1073,14 @@ button:focus-visible {
           <!-- 02 -->
           <article class="project-card is-flagship" data-category="edge" data-project-id="esp32-maintenance">
             <div class="card-meta">
-              <span class="project-index">02 &middot; FLAGSHIP</span>
-              <span class="project-domain">Industrial Edge AI &amp; TinyML</span>
+              <span class="project-index" data-i18n="p2.index">02 &middot; FLAGSHIP</span>
+              <span class="project-domain" data-i18n="p2.domain">Industrial Edge AI &amp; TinyML</span>
             </div>
-            <h3>ESP32 Predictive Maintenance</h3>
-            <p class="project-desc">
+            <h3 data-i18n="p2.title">ESP32 Predictive Maintenance</h3>
+            <p class="project-desc" data-i18n="p2.desc">
               End-to-end DC motor anomaly detection on ESP32: 200 Hz MPU6050 vibration + DHT11 sampling, 64-point Hamming FFT DSP, zero-heap 3-tree Random Forest inference, and hardware emergency cutoff FSM.
             </p>
-            <p class="project-metric">
+            <p class="project-metric" data-i18n-html="p2.metric">
               <strong>Verified Footprint:</strong> 7.2% RAM &middot; 0 dynamic heap bytes &middot; &lt;35 &mu;s TinyML inference &middot; 128/128 C++ &amp; Python tests passing (ASan/UBSan clean).
             </p>
             <ul class="stack-list" aria-label="Technology stack">
@@ -1026,12 +1092,12 @@ button:focus-visible {
               <li>Python MLOps</li>
             </ul>
             <div class="card-actions">
-              <a class="card-link" href="https://github.com/Tomota113/esp32-predictive-maintenance" target="_blank" rel="noopener noreferrer">Source Code &#8599;</a>
-              <a class="card-link is-demo" href="https://tomota113.github.io/simulateur-banc-industriel/" target="_blank" rel="noopener noreferrer">Live Simulator &#8599;</a>
+              <a class="card-link" href="https://github.com/Tomota113/esp32-predictive-maintenance" target="_blank" rel="noopener noreferrer" data-i18n-html="common.source">Source Code &#8599;</a>
+              <a class="card-link is-demo" href="https://tomota113.github.io/simulateur-banc-industriel/" target="_blank" rel="noopener noreferrer" data-i18n-html="common.sim">Live Simulator &#8599;</a>
               <button class="drawer-toggle" type="button" aria-expanded="false" aria-controls="details-esp32-maintenance">Architecture &amp; Findings</button>
             </div>
             <div class="card-drawer" id="details-esp32-maintenance" hidden>
-              <ul>
+              <ul data-i18n-html="p2.drawer">
                 <li><strong>DSP &rarr; TinyML Pipeline:</strong> DC offset detrending &rarr; RMS, Peak amplitude, 64-pt FFT dominant frequency &amp; cached DHT11 temp fed into static C++ <code>model.h</code>.</li>
                 <li><strong>Safety Actuation:</strong> 5-state FSM (<code>INIT</code>, <code>NORMAL</code>, <code>WARNING</code>, <code>ALARM</code>, <code>MAINT</code>) with 3-frame debounce cuts L293D PWM motor power in &lt;100 ms.</li>
                 <li><strong>MLOps Automation:</strong> Python 3 pipeline trains Random Forest (&gt;95% synthetic target) and validates strict Python&harr;C++ prediction equivalence across 400+ vectors.</li>
@@ -1042,14 +1108,14 @@ button:focus-visible {
           <!-- 03 -->
           <article class="project-card is-flagship" data-category="edge" data-project-id="gestureos-ai">
             <div class="card-meta">
-              <span class="project-index">03 &middot; FLAGSHIP</span>
-              <span class="project-domain">Embedded TinyML &amp; HCI</span>
+              <span class="project-index" data-i18n="p3.index">03 &middot; FLAGSHIP</span>
+              <span class="project-domain" data-i18n="p3.domain">Embedded TinyML &amp; HCI</span>
             </div>
             <h3>GestureOS AI</h3>
-            <p class="project-desc">
+            <p class="project-desc" data-i18n-html="p3.desc">
               Local-first TinyML gesture recognition controller on ESP32 + MPU6050 + LCD 1602 engineered for multi-mode device control with session/subject-isolated splits and explicit <code>UNKNOWN</code> rejection.
             </p>
-            <p class="project-metric">
+            <p class="project-metric" data-i18n-html="p3.metric">
               <strong>Engineering Status:</strong> Dual PlatformIO firmwares compile cleanly &middot; 100 Python unit tests + native C++ tests passing &middot; physical captures verified via replay.
             </p>
             <ul class="stack-list" aria-label="Technology stack">
@@ -1060,11 +1126,11 @@ button:focus-visible {
               <li>64-Feature DSP</li>
             </ul>
             <div class="card-actions">
-              <a class="card-link" href="https://github.com/Tomota113/gestureos-ai" target="_blank" rel="noopener noreferrer">Source Code &#8599;</a>
+              <a class="card-link" href="https://github.com/Tomota113/gestureos-ai" target="_blank" rel="noopener noreferrer" data-i18n-html="common.source">Source Code &#8599;</a>
               <button class="drawer-toggle" type="button" aria-expanded="false" aria-controls="details-gestureos-ai">Architecture &amp; Findings</button>
             </div>
             <div class="card-drawer" id="details-gestureos-ai" hidden>
-              <ul>
+              <ul data-i18n-html="p3.drawer">
                 <li><strong>Anti-Leakage Splitting:</strong> Loader enforces strict session and subject splits with train-only feature normalization before evaluating RF, SVM, and MLP baselines.</li>
                 <li><strong>Open-Set Rejection:</strong> Confidence-threshold selector calibrates explicit <code>UNKNOWN</code> gesture rejection against validation constraints to avoid false triggers.</li>
                 <li><strong>Milestone Discipline:</strong> Hardware capture/replay and LCD 1602 drivers are validated; multi-subject training and actuator tests are queued next.</li>
@@ -1075,14 +1141,14 @@ button:focus-visible {
           <!-- 04 -->
           <article class="project-card is-flagship" data-category="fullstack" data-project-id="pharmalab-pro">
             <div class="card-meta">
-              <span class="project-index">04 &middot; FLAGSHIP</span>
-              <span class="project-domain">HealthTech &amp; Offline PWA</span>
+              <span class="project-index" data-i18n="p4.index">04 &middot; FLAGSHIP</span>
+              <span class="project-domain" data-i18n="p4.domain">HealthTech &amp; Offline PWA</span>
             </div>
             <h3>PharmaLab Pro</h3>
-            <p class="project-desc">
+            <p class="project-desc" data-i18n-html="p4.desc">
               Installable 100% offline-first medical Progressive Web App featuring real-time WebGL 3D <code>.sdf</code> molecular inspection, pharmacokinetic curves, clinical prescription auditing, and SM-2 spaced repetition.
             </p>
-            <p class="project-metric">
+            <p class="project-metric" data-i18n-html="p4.metric">
               <strong>Production Impact:</strong> Deployed live on Vercel with Service Worker offline caching, 24+ clinical monographs, 9 WebGL molecules &amp; 8 clinical audit cases.
             </p>
             <ul class="stack-list" aria-label="Technology stack">
@@ -1093,12 +1159,12 @@ button:focus-visible {
               <li>Vercel</li>
             </ul>
             <div class="card-actions">
-              <a class="card-link is-demo" href="https://pharmalab-pro-dfgsp2.vercel.app" target="_blank" rel="noopener noreferrer">Live App &#8599;</a>
-              <a class="card-link" href="https://github.com/Tomota113/pharmalab-pro" target="_blank" rel="noopener noreferrer">Source Code &#8599;</a>
+              <a class="card-link is-demo" href="https://pharmalab-pro-dfgsp2.vercel.app" target="_blank" rel="noopener noreferrer" data-i18n-html="common.liveapp">Live App &#8599;</a>
+              <a class="card-link" href="https://github.com/Tomota113/pharmalab-pro" target="_blank" rel="noopener noreferrer" data-i18n-html="common.source">Source Code &#8599;</a>
               <button class="drawer-toggle" type="button" aria-expanded="false" aria-controls="details-pharmalab-pro">Architecture &amp; Findings</button>
             </div>
             <div class="card-drawer" id="details-pharmalab-pro" hidden>
-              <ul>
+              <ul data-i18n-html="p4.drawer">
                 <li><strong>3D Binding Studio:</strong> Parses native PubChem <code>.sdf</code> drug structures in WebGL highlighting catalytic binding residues (Ser529/Ser516, Ile523, Asp147).</li>
                 <li><strong>PK Lab &amp; Clinical Tools:</strong> Real-time <code>C(t)</code> curves modulated by PO/IV route and Cockcroft-Gault clearance, plus Rumack-Matthew nomogram &amp; opioid rotation calculator.</li>
                 <li><strong>Zero-Connectivity Reliability:</strong> Cache-first Service Worker architecture keeps PDF courses and interactive simulations available offline.</li>
@@ -1109,14 +1175,14 @@ button:focus-visible {
           <!-- 05 -->
           <article class="project-card is-flagship" data-category="ml" data-project-id="energy-fraud">
             <div class="card-meta">
-              <span class="project-index">05 &middot; FLAGSHIP</span>
-              <span class="project-domain">Applied ML &amp; Energy Analytics</span>
+              <span class="project-index" data-i18n="p5.index">05 &middot; FLAGSHIP</span>
+              <span class="project-domain" data-i18n="p5.domain">Applied ML &amp; Energy Analytics</span>
             </div>
-            <h3>Energy Fraud Detection (STEG)</h3>
-            <p class="project-desc">
+            <h3 data-i18n="p5.title">Energy Fraud Detection (STEG)</h3>
+            <p class="project-desc" data-i18n="p5.desc">
               Modular machine learning pipeline for electricity meter theft detection on heavily imbalanced STEG Tunisia utility data (5.58% fraud), paired with 30+ engineered features and a Streamlit risk dashboard.
             </p>
-            <p class="project-metric">
+            <p class="project-metric" data-i18n-html="p5.metric">
               <strong>5-Fold CV Benchmark:</strong> LightGBM achieves 0.8548 &plusmn; 0.0031 ROC-AUC (0.3145 PR-AUC), outperforming XGBoost (0.8512) and CatBoost (0.8489).
             </p>
             <ul class="stack-list" aria-label="Technology stack">
@@ -1127,11 +1193,11 @@ button:focus-visible {
               <li>Streamlit</li>
             </ul>
             <div class="card-actions">
-              <a class="card-link" href="https://github.com/Tomota113/detection_de_fraude" target="_blank" rel="noopener noreferrer">Source Code &#8599;</a>
+              <a class="card-link" href="https://github.com/Tomota113/detection_de_fraude" target="_blank" rel="noopener noreferrer" data-i18n-html="common.source">Source Code &#8599;</a>
               <button class="drawer-toggle" type="button" aria-expanded="false" aria-controls="details-energy-fraud">Architecture &amp; Findings</button>
             </div>
             <div class="card-drawer" id="details-energy-fraud" hidden>
-              <ul>
+              <ul data-i18n-html="p5.drawer">
                 <li><strong>Imbalance Strategy:</strong> Combines domain feature engineering (647-line modular <code>preprocessing.py</code>), cost-sensitive class weighting, and PR-AUC model selection.</li>
                 <li><strong>Comparative Modeling:</strong> Reproducible 5-fold cross-validation across LightGBM, XGBoost, and CatBoost with serialized inference artifact export.</li>
                 <li><strong>Operational UI:</strong> Interactive Streamlit dashboard surfaces customer-level fraud probabilities and model diagnostic plots.</li>
@@ -1142,14 +1208,14 @@ button:focus-visible {
           <!-- 06 -->
           <article class="project-card is-flagship" data-category="robotics" data-project-id="waraba-robot">
             <div class="card-meta">
-              <span class="project-index">06 &middot; FLAGSHIP</span>
-              <span class="project-domain">Robotics &amp; Parametric CAD</span>
+              <span class="project-index" data-i18n="p6.index">06 &middot; FLAGSHIP</span>
+              <span class="project-domain" data-i18n="p6.domain">Robotics &amp; Parametric CAD</span>
             </div>
-            <h3>WARABA &mdash; SahelBridge Combat Robot</h3>
-            <p class="project-desc">
+            <h3 data-i18n="p6.title">WARABA &mdash; SahelBridge Combat Robot</h3>
+            <p class="project-desc" data-i18n="p6.desc">
               Full engineering suite built for MaliBots Challenge 2026: one JSON geometry specification drives an offline interactive 3D viewer, vectorized A3 CAD blueprints, physics estimates, and jury dossiers.
             </p>
-            <p class="project-metric">
+            <p class="project-metric" data-i18n-html="p6.metric">
               <strong>Single Source of Truth:</strong> Updating <code>config/geometry.json</code> propagates consistently across 3D assembly views, A3 blueprints &amp; PDF reports.
             </p>
             <ul class="stack-list" aria-label="Technology stack">
@@ -1160,11 +1226,11 @@ button:focus-visible {
               <li>SahelBridge</li>
             </ul>
             <div class="card-actions">
-              <a class="card-link" href="https://github.com/Tomota113/WARABA_SahelBridge" target="_blank" rel="noopener noreferrer">Source Code &#8599;</a>
+              <a class="card-link" href="https://github.com/Tomota113/WARABA_SahelBridge" target="_blank" rel="noopener noreferrer" data-i18n-html="common.source">Source Code &#8599;</a>
               <button class="drawer-toggle" type="button" aria-expanded="false" aria-controls="details-waraba-robot">Architecture &amp; Findings</button>
             </div>
             <div class="card-drawer" id="details-waraba-robot" hidden>
-              <ul>
+              <ul data-i18n-html="p6.drawer">
                 <li><strong>Interactive Offline 3D Viewer:</strong> Self-contained HTML viewer with exploded assembly view, transparent armor hull, CoG toggle, rotor preview, and Jury Presentation mode.</li>
                 <li><strong>Automated Coherence Guard:</strong> Build scripts verify dimensional consistency between 3D geometry and generated A3 engineering drawings.</li>
               </ul>
@@ -1174,11 +1240,11 @@ button:focus-visible {
           <!-- Supporting 07 -->
           <article class="project-card" data-category="fullstack" data-project-id="restauro-pos">
             <div class="card-meta">
-              <span class="project-index">07 &middot; FULL-STACK</span>
-              <span class="project-domain">Real-Time Web Systems</span>
+              <span class="project-index" data-i18n="p7.index">07 &middot; FULL-STACK</span>
+              <span class="project-domain" data-i18n="p7.domain">Real-Time Web Systems</span>
             </div>
-            <h3>Restauro &mdash; Touch POS &amp; KDS</h3>
-            <p class="project-desc">
+            <h3 data-i18n="p7.title">Restauro &mdash; Touch POS &amp; KDS</h3>
+            <p class="project-desc" data-i18n="p7.desc">
               Touch-tablet restaurant operations platform featuring instant 86 sold-out sync, live Kitchen Display System (KDS), reservation conflict checks, RBAC, and atomic recipe/BOM stock deduction.
             </p>
             <ul class="stack-list" aria-label="Technology stack">
@@ -1189,18 +1255,18 @@ button:focus-visible {
               <li>WebSockets</li>
             </ul>
             <div class="card-actions">
-              <a class="card-link" href="https://github.com/Tomota113/restaurant-management" target="_blank" rel="noopener noreferrer">Source Code &#8599;</a>
+              <a class="card-link" href="https://github.com/Tomota113/restaurant-management" target="_blank" rel="noopener noreferrer" data-i18n-html="common.source">Source Code &#8599;</a>
             </div>
           </article>
 
           <!-- Supporting 08 -->
           <article class="project-card" data-category="robotics" data-project-id="bambara-nlp">
             <div class="card-meta">
-              <span class="project-index">08 &middot; LOW-RESOURCE NLP</span>
-              <span class="project-domain">African Languages</span>
+              <span class="project-index" data-i18n="p8.index">08 &middot; LOW-RESOURCE NLP</span>
+              <span class="project-domain" data-i18n="p8.domain">African Languages</span>
             </div>
-            <h3>Bambara &harr; French Translation Chatbot</h3>
-            <p class="project-desc">
+            <h3 data-i18n="p8.title">Bambara &harr; French Translation Chatbot</h3>
+            <p class="project-desc" data-i18n="p8.desc">
               Low-resource NLP pipeline for Bambara-to-French translation featuring regex corpus sanitization, structured parallel lexicon generation, PyTorch environment diagnostics, and BLEU evaluation scripts.
             </p>
             <ul class="stack-list" aria-label="Technology stack">
@@ -1210,18 +1276,18 @@ button:focus-visible {
               <li>BLEU Evaluation</li>
             </ul>
             <div class="card-actions">
-              <a class="card-link" href="https://github.com/Tomota113/project_chat_bot" target="_blank" rel="noopener noreferrer">Source Code &#8599;</a>
+              <a class="card-link" href="https://github.com/Tomota113/project_chat_bot" target="_blank" rel="noopener noreferrer" data-i18n-html="common.source">Source Code &#8599;</a>
             </div>
           </article>
 
           <!-- Supporting 09 -->
           <article class="project-card" data-category="edge" data-project-id="sentinel-edge">
             <div class="card-meta">
-              <span class="project-index">09 &middot; COLLECTIVE EDGE AI</span>
+              <span class="project-index" data-i18n="p9.index">09 &middot; COLLECTIVE EDGE AI</span>
               <span class="project-domain">FarafinaLabs</span>
             </div>
             <h3>Sentinel-Edge (SafeHome Africa)</h3>
-            <p class="project-desc">
+            <p class="project-desc" data-i18n="p9.desc">
               CPU-optimized YOLOv8n video surveillance and perimeter intrusion detection over RTSP/webcam feeds with real-time Telegram alerting, engineered with the FarafinaLabs collective.
             </p>
             <ul class="stack-list" aria-label="Technology stack">
@@ -1231,18 +1297,18 @@ button:focus-visible {
               <li>Edge Vision</li>
             </ul>
             <div class="card-actions">
-              <a class="card-link" href="https://github.com/FarafinaLabs/Sentinel_edge" target="_blank" rel="noopener noreferrer">Source Code &#8599;</a>
+              <a class="card-link" href="https://github.com/FarafinaLabs/Sentinel_edge" target="_blank" rel="noopener noreferrer" data-i18n-html="common.source">Source Code &#8599;</a>
             </div>
           </article>
 
           <!-- Supporting 10 -->
           <article class="project-card" data-category="fullstack" data-project-id="chic-cheap">
             <div class="card-meta">
-              <span class="project-index">10 &middot; DESKTOP SOFTWARE</span>
-              <span class="project-domain">Offline Retail Tooling</span>
+              <span class="project-index" data-i18n="p10.index">10 &middot; DESKTOP SOFTWARE</span>
+              <span class="project-domain" data-i18n="p10.domain">Offline Retail Tooling</span>
             </div>
-            <h3>Chic &amp; Cheap Retail Suite</h3>
-            <p class="project-desc">
+            <h3 data-i18n="p10.title">Chic &amp; Cheap Retail Suite</h3>
+            <p class="project-desc" data-i18n="p10.desc">
               Zero-server desktop store management application for apparel retail with embedded SQLite3 storage, bcrypt role authentication, stock threshold alerts, and automated PDF sales receipts.
             </p>
             <ul class="stack-list" aria-label="Technology stack">
@@ -1252,7 +1318,7 @@ button:focus-visible {
               <li>bcrypt</li>
             </ul>
             <div class="card-actions">
-              <a class="card-link" href="https://github.com/Tomota113/chic_and_cheap" target="_blank" rel="noopener noreferrer">Source Code &#8599;</a>
+              <a class="card-link" href="https://github.com/Tomota113/chic_and_cheap" target="_blank" rel="noopener noreferrer" data-i18n-html="common.source">Source Code &#8599;</a>
             </div>
           </article>
         </div>
@@ -1264,22 +1330,22 @@ button:focus-visible {
       <div class="container">
         <div class="section-header">
           <div>
-            <p class="section-kicker">TECHNICAL DISCIPLINES</p>
-            <h2 id="engineering-heading">How I Build</h2>
+            <p class="section-kicker" data-i18n="eng.kicker">TECHNICAL DISCIPLINES</p>
+            <h2 id="engineering-heading" data-i18n="eng.heading">How I Build</h2>
           </div>
-          <p class="section-summary">
+          <p class="section-summary" data-i18n="eng.summary">
             Bridging mathematical modeling, deterministic embedded software, and deployable user interfaces.
           </p>
         </div>
 
         <div class="spec-grid">
           <div class="spec-col">
-            <p class="spec-tag">01 / EDGE AI &amp; EMBEDDED</p>
-            <h3>Deterministic TinyML on Microcontrollers</h3>
-            <p>
+            <p class="spec-tag" data-i18n="eng.c1.tag">01 / EDGE AI &amp; EMBEDDED</p>
+            <h3 data-i18n="eng.c1.title">Deterministic TinyML on Microcontrollers</h3>
+            <p data-i18n="eng.c1.desc">
               Designing real-time signal acquisition and inference loops for constrained MCUs without heap fragmentation or cloud dependency.
             </p>
-            <ul class="spec-list">
+            <ul class="spec-list" data-i18n-html="eng.c1.list">
               <li>ESP32 C++17 firmware &amp; PlatformIO multi-target builds</li>
               <li>IMU DSP pipelines, Hamming FFT &amp; zero-heap static trees</li>
               <li>Finite State Machine safety cutoffs &amp; ASan/UBSan verification</li>
@@ -1287,12 +1353,12 @@ button:focus-visible {
           </div>
 
           <div class="spec-col">
-            <p class="spec-tag">02 / MACHINE LEARNING &amp; RL</p>
-            <h3>Rigorous Evaluation &amp; Generalization</h3>
-            <p>
+            <p class="spec-tag" data-i18n="eng.c2.tag">02 / MACHINE LEARNING &amp; RL</p>
+            <h3 data-i18n="eng.c2.title">Rigorous Evaluation &amp; Generalization</h3>
+            <p data-i18n="eng.c2.desc">
               Replacing cherry-picked demos with leak-free validation splits, imbalanced loss calibration, and honest baseline comparisons.
             </p>
-            <ul class="spec-list">
+            <ul class="spec-list" data-i18n-html="eng.c2.list">
               <li>Deep RL (PPO, SAC, TD3, TQC, DQN, QR-DQN) with PyTorch &amp; SB3</li>
               <li>Gradient boosting (LightGBM, XGBoost, CatBoost) on skewed data</li>
               <li>Low-resource NLP corpus curation &amp; YOLOv8 CPU inference</li>
@@ -1300,12 +1366,12 @@ button:focus-visible {
           </div>
 
           <div class="spec-col">
-            <p class="spec-tag">03 / FULL-STACK &amp; MLOPS</p>
-            <h3>Offline-First Products &amp; Tooling</h3>
-            <p>
+            <p class="spec-tag" data-i18n="eng.c3.tag">03 / FULL-STACK &amp; MLOPS</p>
+            <h3 data-i18n="eng.c3.title">Offline-First Products &amp; Tooling</h3>
+            <p data-i18n="eng.c3.desc">
               Turning models and hardware streams into responsive dashboards, automated MLOps exporters, and resilient local applications.
             </p>
-            <ul class="spec-list">
+            <ul class="spec-list" data-i18n-html="eng.c3.list">
               <li>TypeScript, React, FastAPI, Node.js/Express &amp; WebSockets</li>
               <li>Progressive Web Apps (Service Workers, WebGL 3D, Chart.js)</li>
               <li>SQLite WAL persistence, automated test suites &amp; C++ codegen</li>
@@ -1320,8 +1386,8 @@ button:focus-visible {
       <div class="container">
         <div class="section-header">
           <div>
-            <p class="section-kicker">COMMUNITY &amp; OPEN SOURCE</p>
-            <h2 id="collectives-heading">Collectives &amp; Research Profiles</h2>
+            <p class="section-kicker" data-i18n="col.kicker">COMMUNITY &amp; OPEN SOURCE</p>
+            <h2 id="collectives-heading" data-i18n="col.heading">Collectives &amp; Research Profiles</h2>
           </div>
         </div>
 
@@ -1329,23 +1395,23 @@ button:focus-visible {
           <article class="collective-item">
             <div class="collective-head">
               <h3>SahelBridge</h3>
-              <span class="collective-role">Founding Collective &middot; Mali</span>
+              <span class="collective-role" data-i18n="col.sb.role">Founding Collective &middot; Mali</span>
             </div>
-            <p>
+            <p data-i18n-html="col.sb.desc">
               7-student AI engineering collective translating academic ML, robotics, and IoT theory into locally relevant engineering projects &mdash; including the <strong>WARABA</strong> combat robot for MaliBots Challenge 2026 and applied NLP/recommendation systems.
             </p>
-            <a class="card-link" href="https://github.com/SahelBridge" target="_blank" rel="noopener noreferrer">Explore SahelBridge &#8599;</a>
+            <a class="card-link" href="https://github.com/SahelBridge" target="_blank" rel="noopener noreferrer" data-i18n-html="col.sb.link">Explore SahelBridge &#8599;</a>
           </article>
 
           <article class="collective-item">
             <div class="collective-head">
               <h3>FarafinaLabs</h3>
-              <span class="collective-role">Edge AI Contributor</span>
+              <span class="collective-role" data-i18n="col.fl.role">Edge AI Contributor</span>
             </div>
-            <p>
+            <p data-i18n-html="col.fl.desc">
               Peer-learning Afrofuturist engineering lab shipping pragmatic field solutions first &mdash; home to <strong>Sentinel-Edge</strong>, our CPU-efficient YOLOv8 intrusion detection system built to run on accessible hardware.
             </p>
-            <a class="card-link" href="https://github.com/FarafinaLabs" target="_blank" rel="noopener noreferrer">Explore FarafinaLabs &#8599;</a>
+            <a class="card-link" href="https://github.com/FarafinaLabs" target="_blank" rel="noopener noreferrer" data-i18n-html="col.fl.link">Explore FarafinaLabs &#8599;</a>
           </article>
         </div>
 
@@ -1359,8 +1425,8 @@ button:focus-visible {
             <span class="pill-handle">ibrahimtomota &#8599;</span>
           </a>
           <a class="profile-pill" href="https://tomota113.github.io/phoenix-lab/" target="_blank" rel="noopener noreferrer">
-            <span class="pill-label">Digital Business Card</span>
-            <span class="pill-handle">vCard &amp; Direct Links &#8599;</span>
+            <span class="pill-label" data-i18n="col.card.label">Digital Business Card</span>
+            <span class="pill-handle" data-i18n-html="col.card.handle">vCard &amp; Direct Links &#8599;</span>
           </a>
         </div>
       </div>
@@ -1370,17 +1436,17 @@ button:focus-visible {
     <section class="section contact-section" id="contact" aria-labelledby="contact-heading">
       <div class="container contact-inner">
         <div class="contact-copy">
-          <p class="section-kicker">COLLABORATION &amp; OPPORTUNITIES</p>
-          <h2 id="contact-heading">Let's build something resilient.</h2>
-          <p>
+          <p class="section-kicker" data-i18n="contact.kicker">COLLABORATION &amp; OPPORTUNITIES</p>
+          <h2 id="contact-heading" data-i18n="contact.heading">Let's build something resilient.</h2>
+          <p data-i18n="contact.desc">
             Open to AI / ML engineering internships, TinyML &amp; embedded AI collaborations, and challenging software projects worldwide or in West Africa.
           </p>
         </div>
 
         <div class="contact-actions">
           <div class="email-copy-group">
-            <a class="btn btn-primary" href="mailto:itomota11@gmail.com">Email itomota11@gmail.com</a>
-            <button id="copy-email-btn" class="btn btn-secondary" type="button" data-email="itomota11@gmail.com">Copy Email</button>
+            <a class="btn btn-primary" href="mailto:itomota11@gmail.com" data-i18n="contact.emailBtn">Email itomota11@gmail.com</a>
+            <button id="copy-email-btn" class="btn btn-secondary" type="button" data-email="itomota11@gmail.com" data-i18n="contact.copyBtn">Copy Email</button>
           </div>
           <p class="copy-feedback" id="copy-feedback" role="status" aria-live="polite"></p>
           <div class="social-links-row">
@@ -1397,7 +1463,7 @@ button:focus-visible {
   <footer class="site-footer">
     <div class="container footer-inner">
       <p>&copy; <span id="year">2026</span> Ibrahim Modibo Tomota &middot; Bamako, Mali</p>
-      <p class="footer-note">Built with semantic HTML, Vanilla CSS &amp; JS &mdash; hosted on GitHub Pages.</p>
+      <p class="footer-note" data-i18n="footer.note">Built with semantic HTML, Vanilla CSS &amp; JS &mdash; hosted on GitHub Pages.</p>
     </div>
   </footer>
 
@@ -1405,19 +1471,336 @@ button:focus-visible {
 (function () {
   "use strict";
 
+  const I18N = {
+    en: {
+      "meta.title": "Ibrahim Modibo Tomota — AI & Edge Engineering Portfolio",
+      "meta.desc": "Engineering portfolio of Ibrahim Modibo Tomota: L3 AI Engineering student building zero-heap TinyML on ESP32, Deep Reinforcement Learning benchmarks, imbalanced ML systems, and offline-first full-stack apps from Bamako, Mali.",
+      "skip": "Skip to main content",
+      "nav.projects": "Projects",
+      "nav.engineering": "Engineering",
+      "nav.collectives": "Collectives",
+      "nav.contact": "Contact",
+      "theme.dark": "Dark",
+      "theme.light": "Light",
+      "hero.eyebrow": "BAMAKO, MALI \u00B7 L3 AI ENGINEERING \u00B7 SAHELBRIDGE & FARAFINALABS",
+      "hero.lead": "AI & Edge Engineering student deploying intelligence under real hardware, energy, and offline constraints \u2014 from zero-heap TinyML on ESP32 microcontrollers and multi-algorithm Deep RL benchmarks to resilient full-stack systems.",
+      "hero.cta.primary": "Explore Flagship Work",
+      "hero.cta.github": "GitHub Profile &#8599;",
+      "hero.cta.linkedin": "LinkedIn &#8599;",
+      "hero.cta.contact": "Get in Touch",
+      "ledger.1.label": "Deep RL & Tabular Benchmarks",
+      "ledger.1.desc": "Algorithms on 8 Unseen F1 Tracks",
+      "ledger.2.label": "Embedded Safety Cutoff",
+      "ledger.2.desc": "Zero-Heap ESP32 TinyML FSM",
+      "ledger.3.label": "Automated Verification",
+      "ledger.3.desc": "C++, Python & ASan/UBSan Tests",
+      "ledger.4.label": "Engineering Collectives",
+      "ledger.4.desc": "SahelBridge & FarafinaLabs",
+      "projects.kicker": "SELECTED PORTFOLIO",
+      "projects.heading": "Flagship & Supporting Systems",
+      "projects.summary": "Every project below ships with reproducible pipelines, measured baselines, or live interactive deployments.",
+      "filter.all": "All",
+      "filter.edge": "Edge AI & TinyML",
+      "filter.ml": "ML & Deep RL",
+      "filter.fullstack": "Full-Stack & Products",
+      "filter.robotics": "Robotics & NLP",
+      "filter.statusOne": "Showing 1 project",
+      "filter.statusMany": "Showing {n} projects",
+      "common.source": "Source Code &#8599;",
+      "common.sim": "Live Simulator &#8599;",
+      "common.liveapp": "Live App &#8599;",
+      "drawer.open": "Architecture & Findings",
+      "drawer.close": "Hide Details",
+      "p1.index": "01 \u00B7 FLAGSHIP",
+      "p1.domain": "Deep Reinforcement Learning",
+      "p1.title": "F1-RL Lab (Pilotage Autonome)",
+      "p1.desc": "Systematic RL benchmark comparing 11 algorithms (PPO, SAC, TD3, TQC, DQN, QR-DQN, Deep SARSA, Deep MC & tabular methods) against 2 classical baselines on 8 unseen real Formula 1 tracks under degrading tire grip.",
+      "p1.metric": "<strong>Verified Result:</strong> PPO (&mu;-variable) completes 22/72 unseen F1 episodes vs 24/24 classical driver &mdash; honest analysis of sim-to-track generalization gaps.",
+      "p1.drawer": "<li><strong>Evaluation Split:</strong> Trained on 17 real circuits; zero-shot evaluation on 8 unseen F1 tracks converted from TUM FTM racetrack-database across grip levels &mu; &isin; {1.0, 0.8, 0.6}.</li><li><strong>Telemetry Replay Inspector:</strong> FastAPI + React interface visualizes trajectories, control throttle/steering signals, and per-step neural activations / Q-values.</li><li><strong>Key Insight:</strong> Domain-randomized grip (&mu; variable) doubles out-of-distribution robustness vs fixed-grip PPO (22/72 vs 11/72).</li>",
+      "p2.index": "02 \u00B7 FLAGSHIP",
+      "p2.domain": "Industrial Edge AI & TinyML",
+      "p2.title": "ESP32 Predictive Maintenance",
+      "p2.desc": "End-to-end DC motor anomaly detection on ESP32: 200 Hz MPU6050 vibration + DHT11 sampling, 64-point Hamming FFT DSP, zero-heap 3-tree Random Forest inference, and hardware emergency cutoff FSM.",
+      "p2.metric": "<strong>Verified Footprint:</strong> 7.2% RAM &middot; 0 dynamic heap bytes &middot; &lt;35 &mu;s TinyML inference &middot; 128/128 C++ &amp; Python tests passing (ASan/UBSan clean).",
+      "p2.drawer": "<li><strong>DSP &rarr; TinyML Pipeline:</strong> DC offset detrending &rarr; RMS, Peak amplitude, 64-pt FFT dominant frequency &amp; cached DHT11 temp fed into static C++ <code>model.h</code>.</li><li><strong>Safety Actuation:</strong> 5-state FSM (<code>INIT</code>, <code>NORMAL</code>, <code>WARNING</code>, <code>ALARM</code>, <code>MAINT</code>) with 3-frame debounce cuts L293D PWM motor power in &lt;100 ms.</li><li><strong>MLOps Automation:</strong> Python 3 pipeline trains Random Forest (&gt;95% synthetic target) and validates strict Python&harr;C++ prediction equivalence across 400+ vectors.</li>",
+      "p3.index": "03 \u00B7 FLAGSHIP",
+      "p3.domain": "Embedded TinyML & HCI",
+      "p3.desc": "Local-first TinyML gesture recognition controller on ESP32 + MPU6050 + LCD 1602 engineered for multi-mode device control with session/subject-isolated splits and explicit <code>UNKNOWN</code> rejection.",
+      "p3.metric": "<strong>Engineering Status:</strong> Dual PlatformIO firmwares compile cleanly &middot; 100 Python unit tests + native C++ tests passing &middot; physical captures verified via replay.",
+      "p3.drawer": "<li><strong>Anti-Leakage Splitting:</strong> Loader enforces strict session and subject splits with train-only feature normalization before evaluating RF, SVM, and MLP baselines.</li><li><strong>Open-Set Rejection:</strong> Confidence-threshold selector calibrates explicit <code>UNKNOWN</code> gesture rejection against validation constraints to avoid false triggers.</li><li><strong>Milestone Discipline:</strong> Hardware capture/replay and LCD 1602 drivers are validated; multi-subject training and actuator tests are queued next.</li>",
+      "p4.index": "04 \u00B7 FLAGSHIP",
+      "p4.domain": "HealthTech & Offline PWA",
+      "p4.desc": "Installable 100% offline-first medical Progressive Web App featuring real-time WebGL 3D <code>.sdf</code> molecular inspection, pharmacokinetic curves, clinical prescription auditing, and SM-2 spaced repetition.",
+      "p4.metric": "<strong>Production Impact:</strong> Deployed live on Vercel with Service Worker offline caching, 24+ clinical monographs, 9 WebGL molecules &amp; 8 clinical audit cases.",
+      "p4.drawer": "<li><strong>3D Binding Studio:</strong> Parses native PubChem <code>.sdf</code> drug structures in WebGL highlighting catalytic binding residues (Ser529/Ser516, Ile523, Asp147).</li><li><strong>PK Lab &amp; Clinical Tools:</strong> Real-time <code>C(t)</code> curves modulated by PO/IV route and Cockcroft-Gault clearance, plus Rumack-Matthew nomogram &amp; opioid rotation calculator.</li><li><strong>Zero-Connectivity Reliability:</strong> Cache-first Service Worker architecture keeps PDF courses and interactive simulations available offline.</li>",
+      "p5.index": "05 \u00B7 FLAGSHIP",
+      "p5.domain": "Applied ML & Energy Analytics",
+      "p5.title": "Energy Fraud Detection (STEG)",
+      "p5.desc": "Modular machine learning pipeline for electricity meter theft detection on heavily imbalanced STEG Tunisia utility data (5.58% fraud), paired with 30+ engineered features and a Streamlit risk dashboard.",
+      "p5.metric": "<strong>5-Fold CV Benchmark:</strong> LightGBM achieves 0.8548 &plusmn; 0.0031 ROC-AUC (0.3145 PR-AUC), outperforming XGBoost (0.8512) and CatBoost (0.8489).",
+      "p5.drawer": "<li><strong>Imbalance Strategy:</strong> Combines domain feature engineering (647-line modular <code>preprocessing.py</code>), cost-sensitive class weighting, and PR-AUC model selection.</li><li><strong>Comparative Modeling:</strong> Reproducible 5-fold cross-validation across LightGBM, XGBoost, and CatBoost with serialized inference artifact export.</li><li><strong>Operational UI:</strong> Interactive Streamlit dashboard surfaces customer-level fraud probabilities and model diagnostic plots.</li>",
+      "p6.index": "06 \u00B7 FLAGSHIP",
+      "p6.domain": "Robotics & Parametric CAD",
+      "p6.title": "WARABA — SahelBridge Combat Robot",
+      "p6.desc": "Full engineering suite built for MaliBots Challenge 2026: one JSON geometry specification drives an offline interactive 3D viewer, vectorized A3 CAD blueprints, physics estimates, and jury dossiers.",
+      "p6.metric": "<strong>Single Source of Truth:</strong> Updating <code>config/geometry.json</code> propagates consistently across 3D assembly views, A3 blueprints &amp; PDF reports.",
+      "p6.drawer": "<li><strong>Interactive Offline 3D Viewer:</strong> Self-contained HTML viewer with exploded assembly view, transparent armor hull, CoG toggle, rotor preview, and Jury Presentation mode.</li><li><strong>Automated Coherence Guard:</strong> Build scripts verify dimensional consistency between 3D geometry and generated A3 engineering drawings.</li>",
+      "p7.index": "07 \u00B7 FULL-STACK",
+      "p7.domain": "Real-Time Web Systems",
+      "p7.title": "Restauro — Touch POS & KDS",
+      "p7.desc": "Touch-tablet restaurant operations platform featuring instant 86 sold-out sync, live Kitchen Display System (KDS), reservation conflict checks, RBAC, and atomic recipe/BOM stock deduction.",
+      "p8.index": "08 \u00B7 LOW-RESOURCE NLP",
+      "p8.domain": "African Languages",
+      "p8.title": "Bambara ↔ French Translation Chatbot",
+      "p8.desc": "Low-resource NLP pipeline for Bambara-to-French translation featuring regex corpus sanitization, structured parallel lexicon generation, PyTorch environment diagnostics, and BLEU evaluation scripts.",
+      "p9.index": "09 \u00B7 COLLECTIVE EDGE AI",
+      "p9.desc": "CPU-optimized YOLOv8n video surveillance and perimeter intrusion detection over RTSP/webcam feeds with real-time Telegram alerting, engineered with the FarafinaLabs collective.",
+      "p10.index": "10 \u00B7 DESKTOP SOFTWARE",
+      "p10.domain": "Offline Retail Tooling",
+      "p10.title": "Chic & Cheap Retail Suite",
+      "p10.desc": "Zero-server desktop store management application for apparel retail with embedded SQLite3 storage, bcrypt role authentication, stock threshold alerts, and automated PDF sales receipts.",
+      "eng.kicker": "TECHNICAL DISCIPLINES",
+      "eng.heading": "How I Build",
+      "eng.summary": "Bridging mathematical modeling, deterministic embedded software, and deployable user interfaces.",
+      "eng.c1.tag": "01 / EDGE AI & EMBEDDED",
+      "eng.c1.title": "Deterministic TinyML on Microcontrollers",
+      "eng.c1.desc": "Designing real-time signal acquisition and inference loops for constrained MCUs without heap fragmentation or cloud dependency.",
+      "eng.c1.list": "<li>ESP32 C++17 firmware &amp; PlatformIO multi-target builds</li><li>IMU DSP pipelines, Hamming FFT &amp; zero-heap static trees</li><li>Finite State Machine safety cutoffs &amp; ASan/UBSan verification</li>",
+      "eng.c2.tag": "02 / MACHINE LEARNING & RL",
+      "eng.c2.title": "Rigorous Evaluation & Generalization",
+      "eng.c2.desc": "Replacing cherry-picked demos with leak-free validation splits, imbalanced loss calibration, and honest baseline comparisons.",
+      "eng.c2.list": "<li>Deep RL (PPO, SAC, TD3, TQC, DQN, QR-DQN) with PyTorch &amp; SB3</li><li>Gradient boosting (LightGBM, XGBoost, CatBoost) on skewed data</li><li>Low-resource NLP corpus curation &amp; YOLOv8 CPU inference</li>",
+      "eng.c3.tag": "03 / FULL-STACK & MLOPS",
+      "eng.c3.title": "Offline-First Products & Tooling",
+      "eng.c3.desc": "Turning models and hardware streams into responsive dashboards, automated MLOps exporters, and resilient local applications.",
+      "eng.c3.list": "<li>TypeScript, React, FastAPI, Node.js/Express &amp; WebSockets</li><li>Progressive Web Apps (Service Workers, WebGL 3D, Chart.js)</li><li>SQLite WAL persistence, automated test suites &amp; C++ codegen</li>",
+      "col.kicker": "COMMUNITY & OPEN SOURCE",
+      "col.heading": "Collectives & Research Profiles",
+      "col.sb.role": "Founding Collective · Mali",
+      "col.sb.desc": "7-student AI engineering collective translating academic ML, robotics, and IoT theory into locally relevant engineering projects &mdash; including the <strong>WARABA</strong> combat robot for MaliBots Challenge 2026 and applied NLP/recommendation systems.",
+      "col.sb.link": "Explore SahelBridge &#8599;",
+      "col.fl.role": "Edge AI Contributor",
+      "col.fl.desc": "Peer-learning Afrofuturist engineering lab shipping pragmatic field solutions first &mdash; home to <strong>Sentinel-Edge</strong>, our CPU-efficient YOLOv8 intrusion detection system built to run on accessible hardware.",
+      "col.fl.link": "Explore FarafinaLabs &#8599;",
+      "col.card.label": "Digital Business Card",
+      "col.card.handle": "vCard &amp; Direct Links &#8599;",
+      "contact.kicker": "COLLABORATION & OPPORTUNITIES",
+      "contact.heading": "Let's build something resilient.",
+      "contact.desc": "Open to AI / ML engineering internships, TinyML & embedded AI collaborations, and challenging software projects worldwide or in West Africa.",
+      "contact.emailBtn": "Email itomota11@gmail.com",
+      "contact.copyBtn": "Copy Email",
+      "contact.copied": "Copied {email} to clipboard.",
+      "contact.fallback": "Direct email: {email}",
+      "footer.note": "Built with semantic HTML, Vanilla CSS & JS — hosted on GitHub Pages."
+    },
+    fr: {
+      "meta.title": "Ibrahim Modibo Tomota — Portfolio Ingénierie IA & Edge AI",
+      "meta.desc": "Portfolio d'Ibrahim Modibo Tomota : étudiant en Licence 3 IA concevant des systèmes TinyML 0-heap sur ESP32, des benchmarks Deep RL, des pipelines ML et des applications full-stack hors-ligne depuis Bamako, Mali.",
+      "skip": "Aller au contenu principal",
+      "nav.projects": "Projets",
+      "nav.engineering": "Ingénierie",
+      "nav.collectives": "Collectifs",
+      "nav.contact": "Contact",
+      "theme.dark": "Sombre",
+      "theme.light": "Clair",
+      "hero.eyebrow": "BAMAKO, MALI \u00B7 LICENCE 3 IA \u00B7 SAHELBRIDGE & FARAFINALABS",
+      "hero.lead": "Étudiant en Licence 3 Intelligence Artificielle : je déploie l'IA sous contraintes matérielles, énergétiques et hors-ligne réelles — du TinyML sans allocation dynamique sur ESP32 aux benchmarks Deep RL et applications full-stack résilientes.",
+      "hero.cta.primary": "Voir les Projets Phares",
+      "hero.cta.github": "Profil GitHub &#8599;",
+      "hero.cta.linkedin": "LinkedIn &#8599;",
+      "hero.cta.contact": "Me Contacter",
+      "ledger.1.label": "Benchmarks Deep RL & Tabulaires",
+      "ledger.1.desc": "Algorithmes sur 8 circuits F1 inédits",
+      "ledger.2.label": "Sécurité Embarquée",
+      "ledger.2.desc": "Coupure moteur FSM ESP32 TinyML",
+      "ledger.3.label": "Vérification Automatisée",
+      "ledger.3.desc": "Tests C++, Python & ASan/UBSan",
+      "ledger.4.label": "Collectifs Tech",
+      "ledger.4.desc": "SahelBridge & FarafinaLabs",
+      "projects.kicker": "PORTFOLIO SÉLECTIONNÉ",
+      "projects.heading": "Projets Phares & Réalisations",
+      "projects.summary": "Chaque système présenté s'appuie sur des pipelines reproductibles, des métriques mesurées ou une démo en ligne.",
+      "filter.all": "Tous",
+      "filter.edge": "Edge AI & TinyML",
+      "filter.ml": "ML & Deep RL",
+      "filter.fullstack": "Full-Stack & Produits",
+      "filter.robotics": "Robotique & NLP",
+      "filter.statusOne": "1 projet affiché",
+      "filter.statusMany": "{n} projets affichés",
+      "common.source": "Code Source &#8599;",
+      "common.sim": "Simulateur Live &#8599;",
+      "common.liveapp": "Démo Live &#8599;",
+      "drawer.open": "Architecture & Détails",
+      "drawer.close": "Masquer",
+      "p1.index": "01 \u00B7 PROJET PHARE",
+      "p1.domain": "Apprentissage par Renforcement",
+      "p1.title": "F1-RL Lab (Pilotage Autonome)",
+      "p1.desc": "Benchmark comparant 11 algorithmes de RL (PPO, SAC, TD3, TQC, DQN, QR-DQN, Deep SARSA, Deep MC et tabulaires) à 2 pilotes classiques sur 8 vrais circuits de Formule 1 inédits sous baisse d'adhérence.",
+      "p1.metric": "<strong>Résultat vérifié :</strong> PPO (&mu; variable) boucle 22/72 épisodes sur circuits F1 inédits contre 24/24 pour le pilote classique &mdash; analyse rigoureuse des limites de généralisation.",
+      "p1.drawer": "<li><strong>Protocole Zéro-Shot :</strong> Entraînement sur 17 circuits réels ; évaluation sur 8 circuits F1 convertis depuis TUM FTM sous 3 niveaux d'adhérence &mu; &isin; {1.0, 0.8, 0.6}.</li><li><strong>Inspecteur Télémétrie :</strong> Interface FastAPI + React visualisant trajectoires, commandes et activations neuronales / valeurs Q par pas de temps.</li><li><strong>Enseignement clé :</strong> La randomisation d'adhérence (&mu; variable) double la robustesse hors-distribution par rapport à PPO fixe (22/72 vs 11/72).</li>",
+      "p2.index": "02 \u00B7 PROJET PHARE",
+      "p2.domain": "Edge AI Industrielle & TinyML",
+      "p2.title": "Maintenance Prédictive ESP32",
+      "p2.desc": "Système embarqué de détection d'anomalies moteur DC sur ESP32 : acquisition MPU6050 à 200 Hz + DHT11, DSP FFT 64 points (Hamming), Random Forest TinyML à 0 octet de heap et coupure d'urgence matérielle.",
+      "p2.metric": "<strong>Empreinte mesurée :</strong> 7,2 % RAM &middot; 0 octet sur le tas &middot; inférence &lt;35 &mu;s &middot; 128/128 tests C++ &amp; Python réussis (audit ASan/UBSan sans fuite).",
+      "p2.drawer": "<li><strong>Pipeline DSP &rarr; TinyML :</strong> Centrage DC &rarr; RMS, pic, fréquence dominante FFT 64 pts et température DHT11 injectés dans <code>model.h</code> statique en C++.</li><li><strong>Automate de Sécurité :</strong> FSM 5 états (<code>INIT</code>, <code>NORMAL</code>, <code>WARNING</code>, <code>ALARM</code>, <code>MAINT</code>) avec anti-rebond 3 trames coupant le pont L293D en &lt;100 ms.</li><li><strong>Pipeline MLOps :</strong> Entraînement Python 3 et vérification d'équivalence mathématique stricte Python&harr;C++ sur plus de 400 vecteurs.</li>",
+      "p3.index": "03 \u00B7 PROJET PHARE",
+      "p3.domain": "TinyML Embarqué & IHM",
+      "p3.desc": "Contrôleur gestuel TinyML local sur ESP32 + MPU6050 + LCD 1602 conçu pour le pilotage multi-modes avec partitions isolées par session/sujet et rejet explicite de la classe <code>UNKNOWN</code>.",
+      "p3.metric": "<strong>État réel :</strong> 2 firmwares PlatformIO compilent sans erreur &middot; 100 tests unitaires Python + tests C++ natifs réussis &middot; captures MPU6050 rejouées.",
+      "p3.drawer": "<li><strong>Partitions Anti-Fuite :</strong> Chargeur isolant strictement les sessions et sujets avec normalisation ajustée uniquement sur le train avant d'évaluer RF, SVM et MLP.</li><li><strong>Rejet d'Incertitude :</strong> Recherche de seuils calibrée sur validation pour rejeter les gestes hors-classe (<code>UNKNOWN</code>) et éviter les faux déclenchements.</li><li><strong>Discipline d'Ingénierie :</strong> Acquisition et moteur de replay validés ; l'entraînement multi-sujets complet et les tests d'actionneurs sont les prochains jalons.</li>",
+      "p4.index": "04 \u00B7 PROJET PHARE",
+      "p4.domain": "Santé Numérique & PWA Hors-Ligne",
+      "p4.desc": "Application Web Progressive (PWA) médicale installable et 100 % hors-ligne : studio moléculaire 3D WebGL (<code>.sdf</code>), courbes pharmacocinétiques, audit clinique d'ordonnances et flashcards SM-2.",
+      "p4.metric": "<strong>Déploiement Production :</strong> En ligne sur Vercel avec cache Service Worker hors-ligne, 24+ monographies DCI, 9 molécules 3D et 8 cas d'audit clinique.",
+      "p4.drawer": "<li><strong>Studio 3D WebGL :</strong> Analyse de structures PubChem <code>.sdf</code> mettant en évidence les résidus catalytiques (Ser529/Ser516, Ile523, Asp147).</li><li><strong>Labo PK &amp; Outils Cliniques :</strong> Simulation <code>C(t)</code> selon voie PO/IV et clairance Cockcroft-Gault, nomogramme de Rumack-Matthew et calculateur opioïdes.</li><li><strong>Fiabilité Hors-Ligne :</strong> Stratégie cache-first rendant cours PDF et simulateurs utilisables sans connexion Internet.</li>",
+      "p5.index": "05 \u00B7 PROJET PHARE",
+      "p5.domain": "ML Appliqué & Énergie",
+      "p5.title": "Détection de Fraude Énergétique (STEG)",
+      "p5.desc": "Pipeline Machine Learning modulaire pour la détection de fraude électrique sur données fortement déséquilibrées (STEG Tunisie, 5,58 % de fraudeurs), 30+ variables métier et interface Streamlit.",
+      "p5.metric": "<strong>Validation Croisée 5-Fold :</strong> LightGBM atteint 0,8548 &plusmn; 0,0031 ROC-AUC (0,3145 PR-AUC), devant XGBoost (0,8512) et CatBoost (0,8489).",
+      "p5.drawer": "<li><strong>Gestion du Déséquilibre :</strong> Ingénierie de 30+ variables (<code>preprocessing.py</code>, 647 lignes), pondération par classe et sélection sur PR-AUC.</li><li><strong>Modélisation Comparée :</strong> Validation croisée stratifiée reproductible entre LightGBM, XGBoost et CatBoost avec export du meilleur modèle.</li><li><strong>Interface Métier :</strong> Tableau de bord Streamlit interactif affichant probabilités de fraude client et courbes ROC/PR.</li>",
+      "p6.index": "06 \u00B7 PROJET PHARE",
+      "p6.domain": "Robotique & CAO Paramétrique",
+      "p6.title": "WARABA — Robot de Combat SahelBridge",
+      "p6.desc": "Suite d'ingénierie complète pour le MaliBots Challenge 2026 : une base JSON unique pilote la maquette 3D interactive hors-ligne, les plans 2D vectoriels A3, les calculs et les dossiers jury.",
+      "p6.metric": "<strong>Source Unique de Vérité :</strong> Modifier <code>config/geometry.json</code> met à jour automatiquement vue 3D, plans A3 et rapports PDF.",
+      "p6.drawer": "<li><strong>Visionneuse 3D Hors-Ligne :</strong> HTML autonome avec vue éclatée, flancs transparents, centre de gravité, rotation du module avant et mode Jury.</li><li><strong>Contrôle de Cohérence :</strong> Scripts automatisés vérifiant l'alignement géométrique entre maquette 3D et plans techniques A3.</li>",
+      "p7.index": "07 \u00B7 FULL-STACK",
+      "p7.domain": "Systèmes Web Temps Réel",
+      "p7.title": "Restauro — Caisse Tactile POS & KDS",
+      "p7.desc": "Plateforme de gestion de restaurant sur tablette avec synchronisation temps réel des ruptures (86), écran cuisine KDS, plan de salle, RBAC et déduction atomique des stocks par fiche recette.",
+      "p8.index": "08 \u00B7 NLP FAIBLES RESSOURCES",
+      "p8.domain": "Langues Africaines",
+      "p8.title": "Chatbot de Traduction Bambara ↔ Français",
+      "p8.desc": "Pipeline NLP Bambara-Français incluant nettoyage de corpus par regex, génération de paires lexicales parallèles, vérification d'environnement PyTorch et scripts d'évaluation BLEU.",
+      "p9.index": "09 \u00B7 COLLECTIF EDGE AI",
+      "p9.desc": "Vidéosurveillance intelligente optimisée pour CPU (YOLOv8n) sur flux RTSP/webcam avec détection d'intrusions et alertes Telegram temps réel, conçue avec le collectif FarafinaLabs.",
+      "p10.index": "10 \u00B7 LOGICIEL BUREAU",
+      "p10.domain": "Gestion Commerciale Hors-Ligne",
+      "p10.title": "Chic & Cheap — Logiciel Boutique",
+      "p10.desc": "Application de bureau autonome pour boutiques de prêt-à-porter avec base SQLite3 embarquée, authentification bcrypt par rôle, alertes de seuil de stock et tickets PDF.",
+      "eng.kicker": "DISCIPLINES TECHNIQUES",
+      "eng.heading": "Mon Approche Technique",
+      "eng.summary": "Relier modélisation mathématique, logiciel embarqué déterministe et interfaces déployables sur le terrain.",
+      "eng.c1.tag": "01 / EDGE AI & EMBARQUÉ",
+      "eng.c1.title": "TinyML Déterministe sur Microcontrôleurs",
+      "eng.c1.desc": "Conception de boucles d'acquisition et d'inférence temps réel sur MCU contraints, sans fragmentation mémoire ni dépendance cloud.",
+      "eng.c1.list": "<li>Firmwares C++17 ESP32 &amp; builds multi-cibles PlatformIO</li><li>Pipelines DSP IMU, FFT Hamming &amp; arbres statiques 0-heap</li><li>Automates de sécurité FSM &amp; audits ASan/UBSan</li>",
+      "eng.c2.tag": "02 / MACHINE LEARNING & RL",
+      "eng.c2.title": "Évaluation Rigoureuse & Généralisation",
+      "eng.c2.desc": "Remplacer les démos flatteuses par des splits sans fuite de données, une calibration sur classes rares et des comparatifs honnêtes.",
+      "eng.c2.list": "<li>Deep RL (PPO, SAC, TD3, TQC, DQN, QR-DQN) sous PyTorch &amp; SB3</li><li>Gradient boosting (LightGBM, XGBoost, CatBoost) sur données déséquilibrées</li><li>Curation NLP faibles ressources &amp; vision YOLOv8 sur CPU</li>",
+      "eng.c3.tag": "03 / FULL-STACK & MLOPS",
+      "eng.c3.title": "Produits Hors-Ligne & Outillage",
+      "eng.c3.desc": "Transformer modèles et flux matériels en tableaux de bord réactifs, exportateurs MLOps automatisés et apps locales robustes.",
+      "eng.c3.list": "<li>TypeScript, React, FastAPI, Node.js/Express &amp; WebSockets</li><li>Progressive Web Apps (Service Workers, WebGL 3D, Chart.js)</li><li>Persistance SQLite WAL, suites de tests &amp; génération C++</li>",
+      "col.kicker": "COMMUNAUTÉ & OPEN SOURCE",
+      "col.heading": "Collectifs & Profils de Recherche",
+      "col.sb.role": "Collectif Fondateur · Mali",
+      "col.sb.desc": "Collectif de 7 étudiants en IA traduisant la recherche en ML, robotique et IoT en solutions locales concrètes &mdash; dont le robot <strong>WARABA</strong> pour le MaliBots Challenge 2026 et des systèmes NLP/recommandation.",
+      "col.sb.link": "Découvrir SahelBridge &#8599;",
+      "col.fl.role": "Contributeur Edge AI",
+      "col.fl.desc": "Laboratoire d'ingénierie pair-à-pair axé sur l'impact terrain &mdash; berceau de <strong>Sentinel-Edge</strong>, notre système de détection d'intrusions YOLOv8 optimisé pour matériel accessible.",
+      "col.fl.link": "Découvrir FarafinaLabs &#8599;",
+      "col.card.label": "Carte de Visite Digitale",
+      "col.card.handle": "vCard &amp; Liens Directs &#8599;",
+      "contact.kicker": "COLLABORATIONS & OPPORTUNITÉS",
+      "contact.heading": "Construisons des systèmes résilients.",
+      "contact.desc": "Ouvert aux stages en Ingénierie IA / ML, collaborations TinyML & systèmes embarqués, et projets logiciels exigeants à l'international ou en Afrique de l'Ouest.",
+      "contact.emailBtn": "Écrire à itomota11@gmail.com",
+      "contact.copyBtn": "Copier l'Email",
+      "contact.copied": "Email {email} copié dans le presse-papiers.",
+      "contact.fallback": "Email direct : {email}",
+      "footer.note": "Conçu en HTML sémantique, CSS & JS purs — hébergé sur GitHub Pages."
+    }
+  };
+
   const root = document.documentElement;
   const themeToggle = document.getElementById("theme-toggle");
   const themeLabel = document.getElementById("theme-label");
+  const langButtons = Array.from(document.querySelectorAll(".lang-btn"));
+  const filterButtons = Array.from(document.querySelectorAll(".filter-btn"));
+  const projectCards = Array.from(document.querySelectorAll(".project-card"));
+  const filterStatus = document.getElementById("filter-status");
+  const drawerButtons = Array.from(document.querySelectorAll(".drawer-toggle"));
+  const copyBtn = document.getElementById("copy-email-btn");
+  const copyFeedback = document.getElementById("copy-feedback");
+
+  let currentLang = "en";
+
+  function updateThemeLabel() {
+    if (!themeToggle || !themeLabel) return;
+    const isDark = root.getAttribute("data-theme") === "dark";
+    const dict = I18N[currentLang];
+    themeToggle.setAttribute("aria-pressed", String(isDark));
+    themeLabel.textContent = isDark ? dict["theme.light"] : dict["theme.dark"];
+  }
 
   function applyTheme(theme) {
     root.setAttribute("data-theme", theme);
-    if (themeToggle && themeLabel) {
-      const isDark = theme === "dark";
-      themeToggle.setAttribute("aria-pressed", String(isDark));
-      themeLabel.textContent = isDark ? "Light" : "Dark";
+    updateThemeLabel();
+  }
+
+  function updateFilterStatus() {
+    if (!filterStatus) return;
+    const visibleCount = projectCards.filter((card) => !card.hidden).length;
+    const dict = I18N[currentLang];
+    filterStatus.textContent =
+      visibleCount === 1
+        ? dict["filter.statusOne"]
+        : dict["filter.statusMany"].replace("{n}", String(visibleCount));
+  }
+
+  function updateDrawerLabels() {
+    const dict = I18N[currentLang];
+    drawerButtons.forEach((btn) => {
+      const expanded = btn.getAttribute("aria-expanded") === "true";
+      btn.textContent = expanded ? dict["drawer.close"] : dict["drawer.open"];
+    });
+  }
+
+  function applyLanguage(lang, persist) {
+    currentLang = lang === "fr" ? "fr" : "en";
+    const dict = I18N[currentLang];
+
+    root.setAttribute("lang", currentLang);
+    document.title = dict["meta.title"];
+    const metaDesc = document.querySelector('meta[name="description"]');
+    if (metaDesc) metaDesc.setAttribute("content", dict["meta.desc"]);
+
+    document.querySelectorAll("[data-i18n]").forEach((el) => {
+      const key = el.getAttribute("data-i18n");
+      if (key && dict[key] !== undefined) {
+        el.textContent = dict[key];
+      }
+    });
+
+    document.querySelectorAll("[data-i18n-html]").forEach((el) => {
+      const key = el.getAttribute("data-i18n-html");
+      if (key && dict[key] !== undefined) {
+        el.innerHTML = dict[key];
+      }
+    });
+
+    langButtons.forEach((btn) => {
+      const active = btn.getAttribute("data-lang") === currentLang;
+      btn.classList.toggle("is-active", active);
+      btn.setAttribute("aria-pressed", String(active));
+    });
+
+    updateThemeLabel();
+    updateDrawerLabels();
+    updateFilterStatus();
+
+    if (persist) {
+      try {
+        localStorage.setItem("imt-lang", currentLang);
+      } catch (_) {}
     }
   }
 
+  // Initial theme
   const savedTheme = (() => {
     try {
       return localStorage.getItem("imt-theme");
@@ -1430,6 +1813,42 @@ button:focus-visible {
     applyTheme(savedTheme);
   }
 
+  // Initial language: ?lang= > localStorage > navigator.language
+  const urlLang = (() => {
+    try {
+      const p = new URLSearchParams(window.location.search).get("lang");
+      return p === "fr" || p === "en" ? p : null;
+    } catch (_) {
+      return null;
+    }
+  })();
+
+  const savedLang = (() => {
+    try {
+      const s = localStorage.getItem("imt-lang");
+      return s === "fr" || s === "en" ? s : null;
+    } catch (_) {
+      return null;
+    }
+  })();
+
+  const browserLang =
+    typeof navigator !== "undefined" &&
+    navigator.language &&
+    navigator.language.toLowerCase().startsWith("fr")
+      ? "fr"
+      : "en";
+
+  applyLanguage(urlLang || savedLang || browserLang, Boolean(urlLang));
+
+  // Event listeners
+  langButtons.forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const nextLang = btn.getAttribute("data-lang");
+      if (nextLang) applyLanguage(nextLang, true);
+    });
+  });
+
   if (themeToggle) {
     themeToggle.addEventListener("click", () => {
       const next = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
@@ -1439,11 +1858,6 @@ button:focus-visible {
       } catch (_) {}
     });
   }
-
-  // Project filtering
-  const filterButtons = Array.from(document.querySelectorAll(".filter-btn"));
-  const projectCards = Array.from(document.querySelectorAll(".project-card"));
-  const filterStatus = document.getElementById("filter-status");
 
   filterButtons.forEach((btn) => {
     btn.addEventListener("click", () => {
@@ -1455,22 +1869,15 @@ button:focus-visible {
         item.setAttribute("aria-pressed", String(active));
       });
 
-      let visibleCount = 0;
       projectCards.forEach((card) => {
         const matches = category === "all" || card.getAttribute("data-category") === category;
         card.hidden = !matches;
-        if (matches) visibleCount += 1;
       });
 
-      if (filterStatus) {
-        filterStatus.textContent =
-          visibleCount === 1 ? "Showing 1 project" : `Showing ${visibleCount} projects`;
-      }
+      updateFilterStatus();
     });
   });
 
-  // Architecture drawer toggles
-  const drawerButtons = Array.from(document.querySelectorAll(".drawer-toggle"));
   drawerButtons.forEach((btn) => {
     btn.addEventListener("click", () => {
       const targetId = btn.getAttribute("aria-controls");
@@ -1482,22 +1889,19 @@ button:focus-visible {
       const nextState = !isExpanded;
       btn.setAttribute("aria-expanded", String(nextState));
       drawer.hidden = !nextState;
-      btn.textContent = nextState ? "Hide Details" : "Architecture & Findings";
+      updateDrawerLabels();
     });
   });
-
-  // Copy email button
-  const copyBtn = document.getElementById("copy-email-btn");
-  const copyFeedback = document.getElementById("copy-feedback");
 
   if (copyBtn && copyFeedback) {
     copyBtn.addEventListener("click", async () => {
       const email = copyBtn.getAttribute("data-email") || "itomota11@gmail.com";
+      const dict = I18N[currentLang];
       try {
         await navigator.clipboard.writeText(email);
-        copyFeedback.textContent = `Copied ${email} to clipboard.`;
+        copyFeedback.textContent = dict["contact.copied"].replace("{email}", email);
       } catch (_) {
-        copyFeedback.textContent = `Direct email: ${email}`;
+        copyFeedback.textContent = dict["contact.fallback"].replace("{email}", email);
       }
       window.setTimeout(() => {
         copyFeedback.textContent = "";
@@ -1505,6 +1909,7 @@ button:focus-visible {
     });
   }
 })();
-  </script>
+
+</script>
 </body>
 </html>
