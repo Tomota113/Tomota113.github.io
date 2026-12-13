@@ -1,0 +1,1510 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ibrahim Modibo Tomota — AI &amp; Edge Engineering Portfolio</title>
+  <meta name="description" content="Engineering portfolio of Ibrahim Modibo Tomota: L3 AI Engineering student building zero-heap TinyML on ESP32, Deep Reinforcement Learning benchmarks, imbalanced ML systems, and offline-first full-stack apps from Bamako, Mali." />
+  <meta name="author" content="Ibrahim Modibo Tomota" />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://tomota113.github.io/" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCIgcm9sZT0iaW1nIiBhcmlhLWxhYmVsPSJJYnJhaGltIE1vZGlibyBUb21vdGEgbW9ub2dyYW0iPgogIDxyZWN0IHdpZHRoPSI2NCIgaGVpZ2h0PSI2NCIgcng9IjEyIiBmaWxsPSIjMTIxNDE3Ii8+CiAgPHJlY3QgeD0iNCIgeT0iNCIgd2lkdGg9IjU2IiBoZWlnaHQ9IjU2IiByeD0iOSIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMEY3NjZFIiBzdHJva2Utd2lkdGg9IjIiLz4KICA8dGV4dCB4PSIzMiIgeT0iNDEiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtZmFtaWx5PSJtb25vc3BhY2UiIGZvbnQtd2VpZ2h0PSI3MDAiIGZvbnQtc2l6ZT0iMjQiIGZpbGw9IiNGN0Y1RjAiIGxldHRlci1zcGFjaW5nPSItMSI+SVQ8L3RleHQ+Cjwvc3ZnPgo=" />
+
+  <!-- Open Graph / Twitter -->
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://tomota113.github.io/" />
+  <meta property="og:title" content="Ibrahim Modibo Tomota — AI &amp; Edge Engineering" />
+  <meta property="og:description" content="Zero-heap TinyML on ESP32, 11-algorithm Deep RL benchmarks on real F1 circuits, and offline-first engineering systems. Builder at SahelBridge &amp; FarafinaLabs." />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="Ibrahim Modibo Tomota — AI &amp; Edge Engineering" />
+  <meta name="twitter:description" content="TinyML on ESP32, Deep Reinforcement Learning &amp; Full-Stack Systems from Bamako, Mali." />
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+
+  <style>
+:root {
+  --bg: #F7F5F0;
+  --surface: #FFFFFF;
+  --surface-alt: #EFECE4;
+  --ink: #121417;
+  --ink-muted: #525860;
+  --border: #DEDAD0;
+  --border-strong: #C5BFB0;
+  --accent: #0F766E;
+  --accent-hover: #0B5D56;
+  --accent-soft: #E6F2F0;
+  --metric: #B45309;
+  --font-display: "Space Grotesk", system-ui, -apple-system, sans-serif;
+  --font-body: "IBM Plex Sans", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  --radius: 8px;
+  --max-w: 1140px;
+}
+
+[data-theme="dark"] {
+  --bg: #111315;
+  --surface: #1A1D21;
+  --surface-alt: #15181B;
+  --ink: #ECEAE4;
+  --ink-muted: #A1A8B0;
+  --border: #2B3036;
+  --border-strong: #3E454E;
+  --accent: #2DD4BF;
+  --accent-hover: #5EEAD4;
+  --accent-soft: rgba(45, 212, 191, 0.1);
+  --metric: #F59E0B;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background-color: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  background: var(--ink);
+  color: var(--bg);
+  padding: 10px 16px;
+  z-index: 1000;
+  font-family: var(--font-mono);
+  font-size: 0.875rem;
+}
+
+.skip-link:focus {
+  left: 16px;
+  top: 16px;
+}
+
+.container {
+  width: min(100% - 2.5rem, var(--max-w));
+  margin-inline: auto;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+a:focus-visible,
+button:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* Header */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background-color: color-mix(in srgb, var(--bg) 92%, transparent);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--border);
+}
+
+.header-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+  min-height: 68px;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  font-family: var(--font-display);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.brand-mark {
+  display: inline-grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 6px;
+  background: var(--ink);
+  color: var(--bg);
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+.main-nav {
+  display: flex;
+  align-items: center;
+  gap: 1.75rem;
+  font-size: 0.9375rem;
+  color: var(--ink-muted);
+}
+
+.main-nav a {
+  transition: color 0.15s ease;
+}
+
+.main-nav a:hover {
+  color: var(--ink);
+}
+
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.icon-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.45rem 0.8rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+  color: var(--ink);
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  cursor: pointer;
+  transition: border-color 0.15s ease, background-color 0.15s ease;
+}
+
+.icon-btn:hover {
+  border-color: var(--border-strong);
+}
+
+.nav-github {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.45rem 0.85rem;
+  border-radius: var(--radius);
+  background: var(--ink);
+  color: var(--bg);
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  font-weight: 500;
+  transition: opacity 0.15s ease;
+}
+
+.nav-github:hover {
+  opacity: 0.88;
+}
+
+/* Hero */
+.hero {
+  padding: 5.5rem 0 4rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.eyebrow {
+  margin: 0 0 1.25rem;
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  color: var(--accent);
+}
+
+.hero h1 {
+  margin: 0 0 1.25rem;
+  font-family: var(--font-display);
+  font-size: clamp(2.5rem, 5.5vw, 4.25rem);
+  font-weight: 700;
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+  max-width: 16ch;
+}
+
+.hero-lead {
+  margin: 0 0 2rem;
+  max-width: 64ch;
+  font-size: clamp(1.0625rem, 1.5vw, 1.25rem);
+  color: var(--ink-muted);
+}
+
+.hero-cta-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.85rem;
+  margin-bottom: 3.5rem;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  padding: 0.72rem 1.25rem;
+  border-radius: var(--radius);
+  font-family: var(--font-body);
+  font-size: 0.9375rem;
+  font-weight: 600;
+  cursor: pointer;
+  border: 1px solid transparent;
+  transition: background-color 0.15s ease, border-color 0.15s ease, transform 0.15s ease;
+}
+
+.btn-primary {
+  background: var(--accent);
+  color: #FFFFFF;
+}
+
+[data-theme="dark"] .btn-primary {
+  color: #0B1211;
+}
+
+.btn-primary:hover {
+  background: var(--accent-hover);
+  transform: translateY(-1px);
+}
+
+.btn-secondary {
+  background: var(--surface);
+  color: var(--ink);
+  border-color: var(--border);
+}
+
+.btn-secondary:hover {
+  border-color: var(--border-strong);
+  transform: translateY(-1px);
+}
+
+.btn-ghost {
+  background: transparent;
+  color: var(--ink-muted);
+  border-color: transparent;
+  padding-inline: 0.75rem;
+}
+
+.btn-ghost:hover {
+  color: var(--ink);
+}
+
+/* Ledger */
+.metrics-ledger {
+  margin: 0;
+  padding: 1.75rem 0 0;
+  border-top: 1px solid var(--border);
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1.5rem;
+}
+
+.ledger-item {
+  display: flex;
+  flex-direction: column-reverse;
+  gap: 0.35rem;
+}
+
+.ledger-item dt {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--ink-muted);
+}
+
+.ledger-item dd {
+  margin: 0;
+  font-size: 0.9375rem;
+  color: var(--ink);
+}
+
+.ledger-value {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 1.75rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+}
+
+/* Sections */
+.section {
+  padding: 4.5rem 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.section-alt {
+  background-color: var(--surface-alt);
+}
+
+.section-header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 2rem;
+  margin-bottom: 2.25rem;
+}
+
+.section-kicker {
+  margin: 0 0 0.5rem;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  color: var(--accent);
+}
+
+.section-header h2 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(1.75rem, 3vw, 2.35rem);
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  line-height: 1.15;
+}
+
+.section-summary {
+  margin: 0;
+  max-width: 44ch;
+  color: var(--ink-muted);
+  font-size: 0.9625rem;
+}
+
+/* Filter Toolbar */
+.filter-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem;
+  margin-bottom: 2rem;
+}
+
+.filter-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.45rem 0.9rem;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--surface);
+  color: var(--ink-muted);
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.filter-btn:hover {
+  border-color: var(--border-strong);
+  color: var(--ink);
+}
+
+.filter-btn.is-active {
+  background: var(--ink);
+  color: var(--bg);
+  border-color: var(--ink);
+}
+
+.filter-count {
+  opacity: 0.75;
+}
+
+.filter-status {
+  margin-left: auto;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  color: var(--ink-muted);
+}
+
+/* Projects Grid */
+.projects-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: start;
+  gap: 1.5rem;
+}
+
+.project-card {
+  display: flex;
+  flex-direction: column;
+  padding: 1.75rem;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  transition: border-color 0.18s ease, transform 0.18s ease;
+}
+
+.project-card:hover {
+  border-color: var(--border-strong);
+  transform: translateY(-2px);
+}
+
+.project-card[hidden] {
+  display: none;
+}
+
+.card-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 0.9rem;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+}
+
+.project-index {
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.project-domain {
+  color: var(--ink-muted);
+}
+
+.project-card h3 {
+  margin: 0 0 0.7rem;
+  font-family: var(--font-display);
+  font-size: 1.35rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.25;
+}
+
+.project-desc {
+  margin: 0 0 1rem;
+  color: var(--ink-muted);
+  font-size: 0.95rem;
+}
+
+.project-desc code,
+.project-metric code,
+.card-drawer code {
+  font-family: var(--font-mono);
+  font-size: 0.85em;
+  background: var(--surface-alt);
+  padding: 0.1rem 0.35rem;
+  border-radius: 4px;
+}
+
+.project-metric {
+  margin: 0 0 1.25rem;
+  padding: 0.75rem 0.9rem;
+  background: var(--surface-alt);
+  border-left: 3px solid var(--metric);
+  border-radius: 0 6px 6px 0;
+  font-size: 0.875rem;
+  color: var(--ink);
+}
+
+.stack-list {
+  list-style: none;
+  margin: auto 0 1.25rem;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+
+.stack-list li {
+  padding: 0.22rem 0.55rem;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  color: var(--ink-muted);
+}
+
+.card-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.9rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--border);
+}
+
+.card-link {
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: var(--ink);
+  transition: color 0.15s ease;
+}
+
+.card-link:hover {
+  color: var(--accent);
+}
+
+.card-link.is-demo {
+  color: var(--accent);
+}
+
+.drawer-toggle {
+  margin-left: auto;
+  padding: 0.35rem 0.7rem;
+  border: 1px solid var(--border);
+  border-radius: 5px;
+  background: transparent;
+  color: var(--ink-muted);
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.drawer-toggle:hover {
+  color: var(--ink);
+  border-color: var(--border-strong);
+}
+
+.drawer-toggle[aria-expanded="true"] {
+  background: var(--accent-soft);
+  color: var(--accent);
+  border-color: var(--accent);
+}
+
+.card-drawer {
+  margin-top: 1rem;
+  padding-top: 1rem;
+  border-top: 1px dashed var(--border);
+  font-size: 0.875rem;
+  color: var(--ink-muted);
+}
+
+.card-drawer ul {
+  margin: 0;
+  padding-left: 1.1rem;
+  display: grid;
+  gap: 0.55rem;
+}
+
+.card-drawer strong {
+  color: var(--ink);
+}
+
+/* Spec Grid */
+.spec-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.5rem;
+}
+
+.spec-col {
+  padding: 1.75rem;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+
+.spec-tag {
+  margin: 0 0 0.75rem;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--metric);
+}
+
+.spec-col h3 {
+  margin: 0 0 0.75rem;
+  font-family: var(--font-display);
+  font-size: 1.2rem;
+  letter-spacing: -0.02em;
+}
+
+.spec-col p {
+  margin: 0 0 1.15rem;
+  color: var(--ink-muted);
+  font-size: 0.925rem;
+}
+
+.spec-list {
+  margin: 0;
+  padding-left: 1.1rem;
+  display: grid;
+  gap: 0.45rem;
+  font-size: 0.875rem;
+  color: var(--ink);
+}
+
+/* Collectives */
+.collectives-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.5rem;
+  margin-bottom: 2rem;
+}
+
+.collective-item {
+  padding: 1.75rem;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+
+.collective-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 1rem;
+  margin-bottom: 0.75rem;
+}
+
+.collective-head h3 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 1.35rem;
+}
+
+.collective-role {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--accent);
+}
+
+.collective-item p {
+  margin: 0 0 1.15rem;
+  color: var(--ink-muted);
+  font-size: 0.9375rem;
+}
+
+.profile-strip {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.profile-pill {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem 1.25rem;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  transition: border-color 0.15s ease;
+}
+
+.profile-pill:hover {
+  border-color: var(--accent);
+}
+
+.pill-label {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  color: var(--ink-muted);
+}
+
+.pill-handle {
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+/* Contact */
+.contact-section {
+  border-bottom: none;
+}
+
+.contact-inner {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 2.5rem;
+}
+
+.contact-copy {
+  max-width: 52ch;
+}
+
+.contact-copy h2 {
+  margin: 0 0 0.75rem;
+  font-family: var(--font-display);
+  font-size: clamp(1.75rem, 3vw, 2.5rem);
+  letter-spacing: -0.025em;
+}
+
+.contact-copy p {
+  margin: 0;
+  color: var(--ink-muted);
+}
+
+.contact-actions {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.85rem;
+}
+
+.email-copy-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.copy-feedback {
+  margin: 0;
+  min-height: 1.25rem;
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  color: var(--accent);
+}
+
+.social-links-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.25rem;
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  color: var(--ink-muted);
+}
+
+.social-links-row a:hover {
+  color: var(--ink);
+}
+
+/* Footer */
+.site-footer {
+  border-top: 1px solid var(--border);
+  padding: 1.75rem 0;
+  font-size: 0.85rem;
+  color: var(--ink-muted);
+}
+
+.footer-inner {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.footer-inner p {
+  margin: 0;
+}
+
+/* Responsive */
+@media (max-width: 960px) {
+  .metrics-ledger {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .spec-grid,
+  .profile-strip {
+    grid-template-columns: 1fr;
+  }
+
+  .section-header,
+  .contact-inner {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
+@media (max-width: 720px) {
+  .main-nav {
+    display: none;
+  }
+
+  .brand-name {
+    font-size: 0.92rem;
+    white-space: nowrap;
+  }
+
+  .header-inner {
+    gap: 0.75rem;
+  }
+
+  .hero {
+    padding: 3.75rem 0 3rem;
+  }
+
+  .projects-grid,
+  .collectives-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .filter-status {
+    margin-left: 0;
+    width: 100%;
+  }
+
+  .metrics-ledger {
+    grid-template-columns: 1fr;
+  }
+}
+  </style>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Ibrahim Modibo Tomota",
+    "alternateName": "Tomota113",
+    "url": "https://tomota113.github.io",
+    "email": "mailto:itomota11@gmail.com",
+    "jobTitle": "AI & Edge Engineering Student (L3 IA)",
+    "address": {
+      "@type": "PostalAddress",
+      "addressLocality": "Bamako",
+      "addressCountry": "ML"
+    },
+    "sameAs": [
+      "https://github.com/Tomota113",
+      "https://www.linkedin.com/in/ibrahim-tomota-056756330",
+      "https://huggingface.co/itomota11",
+      "https://www.kaggle.com/ibrahimtomota"
+    ],
+    "knowsAbout": [
+      "TinyML",
+      "Edge AI",
+      "ESP32",
+      "Deep Reinforcement Learning",
+      "Machine Learning",
+      "Embedded C++",
+      "Full-Stack Web Development"
+    ]
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <header class="site-header" id="top">
+    <div class="container header-inner">
+      <a class="brand" href="#top" aria-label="Ibrahim Modibo Tomota home">
+        <span class="brand-mark" aria-hidden="true">IT</span>
+        <span class="brand-name">Ibrahim M. Tomota</span>
+      </a>
+
+      <nav class="main-nav" aria-label="Primary navigation">
+        <a href="#projects">Projects</a>
+        <a href="#engineering">Engineering</a>
+        <a href="#collectives">Collectives</a>
+        <a href="#contact">Contact</a>
+      </nav>
+
+      <div class="header-actions">
+        <button id="theme-toggle" class="icon-btn" type="button" aria-label="Switch color theme" aria-pressed="false" title="Toggle light / dark theme">
+          <span class="theme-label" id="theme-label">Dark</span>
+        </button>
+        <a class="nav-github" href="https://github.com/Tomota113" target="_blank" rel="noopener noreferrer">
+          GitHub <span aria-hidden="true">&#8599;</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <!-- Hero -->
+    <section class="hero" aria-labelledby="hero-heading">
+      <div class="container">
+        <p class="eyebrow">BAMAKO, MALI &middot; L3 AI ENGINEERING &middot; SAHELBRIDGE &amp; FARAFINALABS</p>
+        <h1 id="hero-heading">Ibrahim Modibo Tomota</h1>
+        <p class="hero-lead">
+          AI &amp; Edge Engineering student deploying intelligence under real hardware, energy, and offline constraints &mdash; from zero-heap TinyML on ESP32 microcontrollers and multi-algorithm Deep RL benchmarks to resilient full-stack systems.
+        </p>
+
+        <div class="hero-cta-row">
+          <a class="btn btn-primary" href="#projects">Explore Flagship Work</a>
+          <a class="btn btn-secondary" href="https://github.com/Tomota113" target="_blank" rel="noopener noreferrer">GitHub Profile &#8599;</a>
+          <a class="btn btn-ghost" href="https://www.linkedin.com/in/ibrahim-tomota-056756330" target="_blank" rel="noopener noreferrer">LinkedIn &#8599;</a>
+          <a class="btn btn-ghost" href="#contact">Get in Touch</a>
+        </div>
+
+        <dl class="metrics-ledger" aria-label="Verified engineering highlights">
+          <div class="ledger-item">
+            <dt>Deep RL &amp; Tabular Benchmarks</dt>
+            <dd><span class="ledger-value">11</span> Algorithms on 8 Unseen F1 Tracks</dd>
+          </div>
+          <div class="ledger-item">
+            <dt>Embedded Safety Cutoff</dt>
+            <dd><span class="ledger-value">&lt;100 ms</span> Zero-Heap ESP32 TinyML FSM</dd>
+          </div>
+          <div class="ledger-item">
+            <dt>Automated Verification</dt>
+            <dd><span class="ledger-value">228+</span> C++, Python &amp; ASan/UBSan Tests</dd>
+          </div>
+          <div class="ledger-item">
+            <dt>Engineering Collectives</dt>
+            <dd><span class="ledger-value">2</span> SahelBridge &amp; FarafinaLabs</dd>
+          </div>
+        </dl>
+      </div>
+    </section>
+
+    <!-- Projects -->
+    <section class="section" id="projects" aria-labelledby="projects-heading">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <p class="section-kicker">SELECTED PORTFOLIO</p>
+            <h2 id="projects-heading">Flagship &amp; Supporting Systems</h2>
+          </div>
+          <p class="section-summary">
+            Every project below ships with reproducible pipelines, measured baselines, or live interactive deployments.
+          </p>
+        </div>
+
+        <div class="filter-bar" role="toolbar" aria-label="Filter projects by domain">
+          <button class="filter-btn is-active" type="button" data-filter="all" aria-pressed="true">All <span class="filter-count" id="count-all">10</span></button>
+          <button class="filter-btn" type="button" data-filter="edge" aria-pressed="false">Edge AI &amp; TinyML</button>
+          <button class="filter-btn" type="button" data-filter="ml" aria-pressed="false">ML &amp; Deep RL</button>
+          <button class="filter-btn" type="button" data-filter="fullstack" aria-pressed="false">Full-Stack &amp; Products</button>
+          <button class="filter-btn" type="button" data-filter="robotics" aria-pressed="false">Robotics &amp; NLP</button>
+          <span class="filter-status" id="filter-status" aria-live="polite">Showing 10 projects</span>
+        </div>
+
+        <div class="projects-grid" id="projects-grid">
+          <!-- 01 -->
+          <article class="project-card is-flagship" data-category="ml" data-project-id="f1-rl-lab">
+            <div class="card-meta">
+              <span class="project-index">01 &middot; FLAGSHIP</span>
+              <span class="project-domain">Deep Reinforcement Learning</span>
+            </div>
+            <h3>F1-RL Lab (Pilotage Autonome)</h3>
+            <p class="project-desc">
+              Systematic RL benchmark comparing 11 algorithms (PPO, SAC, TD3, TQC, DQN, QR-DQN, Deep SARSA, Deep MC &amp; tabular methods) against 2 classical baselines on 8 unseen real Formula 1 tracks under degrading tire grip.
+            </p>
+            <p class="project-metric">
+              <strong>Verified Result:</strong> PPO (&mu;-variable) completes 22/72 unseen F1 episodes vs 24/24 classical driver &mdash; honest analysis of sim-to-track generalization gaps.
+            </p>
+            <ul class="stack-list" aria-label="Technology stack">
+              <li>Python</li>
+              <li>PyTorch</li>
+              <li>Stable-Baselines3</li>
+              <li>FastAPI</li>
+              <li>React</li>
+            </ul>
+            <div class="card-actions">
+              <a class="card-link" href="https://github.com/Tomota113/Pilotage_autonome" target="_blank" rel="noopener noreferrer">Source Code &#8599;</a>
+              <button class="drawer-toggle" type="button" aria-expanded="false" aria-controls="details-f1-rl-lab">Architecture &amp; Findings</button>
+            </div>
+            <div class="card-drawer" id="details-f1-rl-lab" hidden>
+              <ul>
+                <li><strong>Evaluation Split:</strong> Trained on 17 real circuits; zero-shot evaluation on 8 unseen F1 tracks converted from TUM FTM racetrack-database across grip levels &mu; &isin; {1.0, 0.8, 0.6}.</li>
+                <li><strong>Telemetry Replay Inspector:</strong> FastAPI + React interface visualizes trajectories, control throttle/steering signals, and per-step neural activations / Q-values.</li>
+                <li><strong>Key Insight:</strong> Domain-randomized grip (&mu; variable) doubles out-of-distribution robustness vs fixed-grip PPO (22/72 vs 11/72).</li>
+              </ul>
+            </div>
+          </article>
+
+          <!-- 02 -->
+          <article class="project-card is-flagship" data-category="edge" data-project-id="esp32-maintenance">
+            <div class="card-meta">
+              <span class="project-index">02 &middot; FLAGSHIP</span>
+              <span class="project-domain">Industrial Edge AI &amp; TinyML</span>
+            </div>
+            <h3>ESP32 Predictive Maintenance</h3>
+            <p class="project-desc">
+              End-to-end DC motor anomaly detection on ESP32: 200 Hz MPU6050 vibration + DHT11 sampling, 64-point Hamming FFT DSP, zero-heap 3-tree Random Forest inference, and hardware emergency cutoff FSM.
+            </p>
+            <p class="project-metric">
+              <strong>Verified Footprint:</strong> 7.2% RAM &middot; 0 dynamic heap bytes &middot; &lt;35 &mu;s TinyML inference &middot; 128/128 C++ &amp; Python tests passing (ASan/UBSan clean).
+            </p>
+            <ul class="stack-list" aria-label="Technology stack">
+              <li>C++17</li>
+              <li>ESP32</li>
+              <li>PlatformIO</li>
+              <li>TinyML</li>
+              <li>64-pt FFT</li>
+              <li>Python MLOps</li>
+            </ul>
+            <div class="card-actions">
+              <a class="card-link" href="https://github.com/Tomota113/esp32-predictive-maintenance" target="_blank" rel="noopener noreferrer">Source Code &#8599;</a>
+              <a class="card-link is-demo" href="https://tomota113.github.io/simulateur-banc-industriel/" target="_blank" rel="noopener noreferrer">Live Simulator &#8599;</a>
+              <button class="drawer-toggle" type="button" aria-expanded="false" aria-controls="details-esp32-maintenance">Architecture &amp; Findings</button>
+            </div>
+            <div class="card-drawer" id="details-esp32-maintenance" hidden>
+              <ul>
+                <li><strong>DSP &rarr; TinyML Pipeline:</strong> DC offset detrending &rarr; RMS, Peak amplitude, 64-pt FFT dominant frequency &amp; cached DHT11 temp fed into static C++ <code>model.h</code>.</li>
+                <li><strong>Safety Actuation:</strong> 5-state FSM (<code>INIT</code>, <code>NORMAL</code>, <code>WARNING</code>, <code>ALARM</code>, <code>MAINT</code>) with 3-frame debounce cuts L293D PWM motor power in &lt;100 ms.</li>
+                <li><strong>MLOps Automation:</strong> Python 3 pipeline trains Random Forest (&gt;95% synthetic target) and validates strict Python&harr;C++ prediction equivalence across 400+ vectors.</li>
+              </ul>
+            </div>
+          </article>
+
+          <!-- 03 -->
+          <article class="project-card is-flagship" data-category="edge" data-project-id="gestureos-ai">
+            <div class="card-meta">
+              <span class="project-index">03 &middot; FLAGSHIP</span>
+              <span class="project-domain">Embedded TinyML &amp; HCI</span>
+            </div>
+            <h3>GestureOS AI</h3>
+            <p class="project-desc">
+              Local-first TinyML gesture recognition controller on ESP32 + MPU6050 + LCD 1602 engineered for multi-mode device control with session/subject-isolated splits and explicit <code>UNKNOWN</code> rejection.
+            </p>
+            <p class="project-metric">
+              <strong>Engineering Status:</strong> Dual PlatformIO firmwares compile cleanly &middot; 100 Python unit tests + native C++ tests passing &middot; physical captures verified via replay.
+            </p>
+            <ul class="stack-list" aria-label="Technology stack">
+              <li>ESP32</li>
+              <li>Embedded C++</li>
+              <li>Python</li>
+              <li>Scikit-Learn</li>
+              <li>64-Feature DSP</li>
+            </ul>
+            <div class="card-actions">
+              <a class="card-link" href="https://github.com/Tomota113/gestureos-ai" target="_blank" rel="noopener noreferrer">Source Code &#8599;</a>
+              <button class="drawer-toggle" type="button" aria-expanded="false" aria-controls="details-gestureos-ai">Architecture &amp; Findings</button>
+            </div>
+            <div class="card-drawer" id="details-gestureos-ai" hidden>
+              <ul>
+                <li><strong>Anti-Leakage Splitting:</strong> Loader enforces strict session and subject splits with train-only feature normalization before evaluating RF, SVM, and MLP baselines.</li>
+                <li><strong>Open-Set Rejection:</strong> Confidence-threshold selector calibrates explicit <code>UNKNOWN</code> gesture rejection against validation constraints to avoid false triggers.</li>
+                <li><strong>Milestone Discipline:</strong> Hardware capture/replay and LCD 1602 drivers are validated; multi-subject training and actuator tests are queued next.</li>
+              </ul>
+            </div>
+          </article>
+
+          <!-- 04 -->
+          <article class="project-card is-flagship" data-category="fullstack" data-project-id="pharmalab-pro">
+            <div class="card-meta">
+              <span class="project-index">04 &middot; FLAGSHIP</span>
+              <span class="project-domain">HealthTech &amp; Offline PWA</span>
+            </div>
+            <h3>PharmaLab Pro</h3>
+            <p class="project-desc">
+              Installable 100% offline-first medical Progressive Web App featuring real-time WebGL 3D <code>.sdf</code> molecular inspection, pharmacokinetic curves, clinical prescription auditing, and SM-2 spaced repetition.
+            </p>
+            <p class="project-metric">
+              <strong>Production Impact:</strong> Deployed live on Vercel with Service Worker offline caching, 24+ clinical monographs, 9 WebGL molecules &amp; 8 clinical audit cases.
+            </p>
+            <ul class="stack-list" aria-label="Technology stack">
+              <li>JavaScript</li>
+              <li>3Dmol.js WebGL</li>
+              <li>Chart.js</li>
+              <li>Service Workers</li>
+              <li>Vercel</li>
+            </ul>
+            <div class="card-actions">
+              <a class="card-link is-demo" href="https://pharmalab-pro-dfgsp2.vercel.app" target="_blank" rel="noopener noreferrer">Live App &#8599;</a>
+              <a class="card-link" href="https://github.com/Tomota113/pharmalab-pro" target="_blank" rel="noopener noreferrer">Source Code &#8599;</a>
+              <button class="drawer-toggle" type="button" aria-expanded="false" aria-controls="details-pharmalab-pro">Architecture &amp; Findings</button>
+            </div>
+            <div class="card-drawer" id="details-pharmalab-pro" hidden>
+              <ul>
+                <li><strong>3D Binding Studio:</strong> Parses native PubChem <code>.sdf</code> drug structures in WebGL highlighting catalytic binding residues (Ser529/Ser516, Ile523, Asp147).</li>
+                <li><strong>PK Lab &amp; Clinical Tools:</strong> Real-time <code>C(t)</code> curves modulated by PO/IV route and Cockcroft-Gault clearance, plus Rumack-Matthew nomogram &amp; opioid rotation calculator.</li>
+                <li><strong>Zero-Connectivity Reliability:</strong> Cache-first Service Worker architecture keeps PDF courses and interactive simulations available offline.</li>
+              </ul>
+            </div>
+          </article>
+
+          <!-- 05 -->
+          <article class="project-card is-flagship" data-category="ml" data-project-id="energy-fraud">
+            <div class="card-meta">
+              <span class="project-index">05 &middot; FLAGSHIP</span>
+              <span class="project-domain">Applied ML &amp; Energy Analytics</span>
+            </div>
+            <h3>Energy Fraud Detection (STEG)</h3>
+            <p class="project-desc">
+              Modular machine learning pipeline for electricity meter theft detection on heavily imbalanced STEG Tunisia utility data (5.58% fraud), paired with 30+ engineered features and a Streamlit risk dashboard.
+            </p>
+            <p class="project-metric">
+              <strong>5-Fold CV Benchmark:</strong> LightGBM achieves 0.8548 &plusmn; 0.0031 ROC-AUC (0.3145 PR-AUC), outperforming XGBoost (0.8512) and CatBoost (0.8489).
+            </p>
+            <ul class="stack-list" aria-label="Technology stack">
+              <li>Python</li>
+              <li>LightGBM</li>
+              <li>XGBoost</li>
+              <li>CatBoost</li>
+              <li>Streamlit</li>
+            </ul>
+            <div class="card-actions">
+              <a class="card-link" href="https://github.com/Tomota113/detection_de_fraude" target="_blank" rel="noopener noreferrer">Source Code &#8599;</a>
+              <button class="drawer-toggle" type="button" aria-expanded="false" aria-controls="details-energy-fraud">Architecture &amp; Findings</button>
+            </div>
+            <div class="card-drawer" id="details-energy-fraud" hidden>
+              <ul>
+                <li><strong>Imbalance Strategy:</strong> Combines domain feature engineering (647-line modular <code>preprocessing.py</code>), cost-sensitive class weighting, and PR-AUC model selection.</li>
+                <li><strong>Comparative Modeling:</strong> Reproducible 5-fold cross-validation across LightGBM, XGBoost, and CatBoost with serialized inference artifact export.</li>
+                <li><strong>Operational UI:</strong> Interactive Streamlit dashboard surfaces customer-level fraud probabilities and model diagnostic plots.</li>
+              </ul>
+            </div>
+          </article>
+
+          <!-- 06 -->
+          <article class="project-card is-flagship" data-category="robotics" data-project-id="waraba-robot">
+            <div class="card-meta">
+              <span class="project-index">06 &middot; FLAGSHIP</span>
+              <span class="project-domain">Robotics &amp; Parametric CAD</span>
+            </div>
+            <h3>WARABA &mdash; SahelBridge Combat Robot</h3>
+            <p class="project-desc">
+              Full engineering suite built for MaliBots Challenge 2026: one JSON geometry specification drives an offline interactive 3D viewer, vectorized A3 CAD blueprints, physics estimates, and jury dossiers.
+            </p>
+            <p class="project-metric">
+              <strong>Single Source of Truth:</strong> Updating <code>config/geometry.json</code> propagates consistently across 3D assembly views, A3 blueprints &amp; PDF reports.
+            </p>
+            <ul class="stack-list" aria-label="Technology stack">
+              <li>Three.js</li>
+              <li>Node.js</li>
+              <li>Python</li>
+              <li>SVG/PDF CAD</li>
+              <li>SahelBridge</li>
+            </ul>
+            <div class="card-actions">
+              <a class="card-link" href="https://github.com/Tomota113/WARABA_SahelBridge" target="_blank" rel="noopener noreferrer">Source Code &#8599;</a>
+              <button class="drawer-toggle" type="button" aria-expanded="false" aria-controls="details-waraba-robot">Architecture &amp; Findings</button>
+            </div>
+            <div class="card-drawer" id="details-waraba-robot" hidden>
+              <ul>
+                <li><strong>Interactive Offline 3D Viewer:</strong> Self-contained HTML viewer with exploded assembly view, transparent armor hull, CoG toggle, rotor preview, and Jury Presentation mode.</li>
+                <li><strong>Automated Coherence Guard:</strong> Build scripts verify dimensional consistency between 3D geometry and generated A3 engineering drawings.</li>
+              </ul>
+            </div>
+          </article>
+
+          <!-- Supporting 07 -->
+          <article class="project-card" data-category="fullstack" data-project-id="restauro-pos">
+            <div class="card-meta">
+              <span class="project-index">07 &middot; FULL-STACK</span>
+              <span class="project-domain">Real-Time Web Systems</span>
+            </div>
+            <h3>Restauro &mdash; Touch POS &amp; KDS</h3>
+            <p class="project-desc">
+              Touch-tablet restaurant operations platform featuring instant 86 sold-out sync, live Kitchen Display System (KDS), reservation conflict checks, RBAC, and atomic recipe/BOM stock deduction.
+            </p>
+            <ul class="stack-list" aria-label="Technology stack">
+              <li>TypeScript</li>
+              <li>React</li>
+              <li>Node.js / Express</li>
+              <li>SQLite WAL</li>
+              <li>WebSockets</li>
+            </ul>
+            <div class="card-actions">
+              <a class="card-link" href="https://github.com/Tomota113/restaurant-management" target="_blank" rel="noopener noreferrer">Source Code &#8599;</a>
+            </div>
+          </article>
+
+          <!-- Supporting 08 -->
+          <article class="project-card" data-category="robotics" data-project-id="bambara-nlp">
+            <div class="card-meta">
+              <span class="project-index">08 &middot; LOW-RESOURCE NLP</span>
+              <span class="project-domain">African Languages</span>
+            </div>
+            <h3>Bambara &harr; French Translation Chatbot</h3>
+            <p class="project-desc">
+              Low-resource NLP pipeline for Bambara-to-French translation featuring regex corpus sanitization, structured parallel lexicon generation, PyTorch environment diagnostics, and BLEU evaluation scripts.
+            </p>
+            <ul class="stack-list" aria-label="Technology stack">
+              <li>Python</li>
+              <li>NLP</li>
+              <li>PyTorch</li>
+              <li>BLEU Evaluation</li>
+            </ul>
+            <div class="card-actions">
+              <a class="card-link" href="https://github.com/Tomota113/project_chat_bot" target="_blank" rel="noopener noreferrer">Source Code &#8599;</a>
+            </div>
+          </article>
+
+          <!-- Supporting 09 -->
+          <article class="project-card" data-category="edge" data-project-id="sentinel-edge">
+            <div class="card-meta">
+              <span class="project-index">09 &middot; COLLECTIVE EDGE AI</span>
+              <span class="project-domain">FarafinaLabs</span>
+            </div>
+            <h3>Sentinel-Edge (SafeHome Africa)</h3>
+            <p class="project-desc">
+              CPU-optimized YOLOv8n video surveillance and perimeter intrusion detection over RTSP/webcam feeds with real-time Telegram alerting, engineered with the FarafinaLabs collective.
+            </p>
+            <ul class="stack-list" aria-label="Technology stack">
+              <li>Python</li>
+              <li>YOLOv8n</li>
+              <li>OpenCV 4.8</li>
+              <li>Edge Vision</li>
+            </ul>
+            <div class="card-actions">
+              <a class="card-link" href="https://github.com/FarafinaLabs/Sentinel_edge" target="_blank" rel="noopener noreferrer">Source Code &#8599;</a>
+            </div>
+          </article>
+
+          <!-- Supporting 10 -->
+          <article class="project-card" data-category="fullstack" data-project-id="chic-cheap">
+            <div class="card-meta">
+              <span class="project-index">10 &middot; DESKTOP SOFTWARE</span>
+              <span class="project-domain">Offline Retail Tooling</span>
+            </div>
+            <h3>Chic &amp; Cheap Retail Suite</h3>
+            <p class="project-desc">
+              Zero-server desktop store management application for apparel retail with embedded SQLite3 storage, bcrypt role authentication, stock threshold alerts, and automated PDF sales receipts.
+            </p>
+            <ul class="stack-list" aria-label="Technology stack">
+              <li>Python</li>
+              <li>Tkinter</li>
+              <li>SQLite3</li>
+              <li>bcrypt</li>
+            </ul>
+            <div class="card-actions">
+              <a class="card-link" href="https://github.com/Tomota113/chic_and_cheap" target="_blank" rel="noopener noreferrer">Source Code &#8599;</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Engineering Capabilities -->
+    <section class="section section-alt" id="engineering" aria-labelledby="engineering-heading">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <p class="section-kicker">TECHNICAL DISCIPLINES</p>
+            <h2 id="engineering-heading">How I Build</h2>
+          </div>
+          <p class="section-summary">
+            Bridging mathematical modeling, deterministic embedded software, and deployable user interfaces.
+          </p>
+        </div>
+
+        <div class="spec-grid">
+          <div class="spec-col">
+            <p class="spec-tag">01 / EDGE AI &amp; EMBEDDED</p>
+            <h3>Deterministic TinyML on Microcontrollers</h3>
+            <p>
+              Designing real-time signal acquisition and inference loops for constrained MCUs without heap fragmentation or cloud dependency.
+            </p>
+            <ul class="spec-list">
+              <li>ESP32 C++17 firmware &amp; PlatformIO multi-target builds</li>
+              <li>IMU DSP pipelines, Hamming FFT &amp; zero-heap static trees</li>
+              <li>Finite State Machine safety cutoffs &amp; ASan/UBSan verification</li>
+            </ul>
+          </div>
+
+          <div class="spec-col">
+            <p class="spec-tag">02 / MACHINE LEARNING &amp; RL</p>
+            <h3>Rigorous Evaluation &amp; Generalization</h3>
+            <p>
+              Replacing cherry-picked demos with leak-free validation splits, imbalanced loss calibration, and honest baseline comparisons.
+            </p>
+            <ul class="spec-list">
+              <li>Deep RL (PPO, SAC, TD3, TQC, DQN, QR-DQN) with PyTorch &amp; SB3</li>
+              <li>Gradient boosting (LightGBM, XGBoost, CatBoost) on skewed data</li>
+              <li>Low-resource NLP corpus curation &amp; YOLOv8 CPU inference</li>
+            </ul>
+          </div>
+
+          <div class="spec-col">
+            <p class="spec-tag">03 / FULL-STACK &amp; MLOPS</p>
+            <h3>Offline-First Products &amp; Tooling</h3>
+            <p>
+              Turning models and hardware streams into responsive dashboards, automated MLOps exporters, and resilient local applications.
+            </p>
+            <ul class="spec-list">
+              <li>TypeScript, React, FastAPI, Node.js/Express &amp; WebSockets</li>
+              <li>Progressive Web Apps (Service Workers, WebGL 3D, Chart.js)</li>
+              <li>SQLite WAL persistence, automated test suites &amp; C++ codegen</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Collectives & Profiles -->
+    <section class="section" id="collectives" aria-labelledby="collectives-heading">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <p class="section-kicker">COMMUNITY &amp; OPEN SOURCE</p>
+            <h2 id="collectives-heading">Collectives &amp; Research Profiles</h2>
+          </div>
+        </div>
+
+        <div class="collectives-grid">
+          <article class="collective-item">
+            <div class="collective-head">
+              <h3>SahelBridge</h3>
+              <span class="collective-role">Founding Collective &middot; Mali</span>
+            </div>
+            <p>
+              7-student AI engineering collective translating academic ML, robotics, and IoT theory into locally relevant engineering projects &mdash; including the <strong>WARABA</strong> combat robot for MaliBots Challenge 2026 and applied NLP/recommendation systems.
+            </p>
+            <a class="card-link" href="https://github.com/SahelBridge" target="_blank" rel="noopener noreferrer">Explore SahelBridge &#8599;</a>
+          </article>
+
+          <article class="collective-item">
+            <div class="collective-head">
+              <h3>FarafinaLabs</h3>
+              <span class="collective-role">Edge AI Contributor</span>
+            </div>
+            <p>
+              Peer-learning Afrofuturist engineering lab shipping pragmatic field solutions first &mdash; home to <strong>Sentinel-Edge</strong>, our CPU-efficient YOLOv8 intrusion detection system built to run on accessible hardware.
+            </p>
+            <a class="card-link" href="https://github.com/FarafinaLabs" target="_blank" rel="noopener noreferrer">Explore FarafinaLabs &#8599;</a>
+          </article>
+        </div>
+
+        <div class="profile-strip" aria-label="External technical profiles">
+          <a class="profile-pill" href="https://huggingface.co/itomota11" target="_blank" rel="noopener noreferrer">
+            <span class="pill-label">HuggingFace</span>
+            <span class="pill-handle">@itomota11 &#8599;</span>
+          </a>
+          <a class="profile-pill" href="https://www.kaggle.com/ibrahimtomota" target="_blank" rel="noopener noreferrer">
+            <span class="pill-label">Kaggle</span>
+            <span class="pill-handle">ibrahimtomota &#8599;</span>
+          </a>
+          <a class="profile-pill" href="https://tomota113.github.io/phoenix-lab/" target="_blank" rel="noopener noreferrer">
+            <span class="pill-label">Digital Business Card</span>
+            <span class="pill-handle">vCard &amp; Direct Links &#8599;</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact -->
+    <section class="section contact-section" id="contact" aria-labelledby="contact-heading">
+      <div class="container contact-inner">
+        <div class="contact-copy">
+          <p class="section-kicker">COLLABORATION &amp; OPPORTUNITIES</p>
+          <h2 id="contact-heading">Let's build something resilient.</h2>
+          <p>
+            Open to AI / ML engineering internships, TinyML &amp; embedded AI collaborations, and challenging software projects worldwide or in West Africa.
+          </p>
+        </div>
+
+        <div class="contact-actions">
+          <div class="email-copy-group">
+            <a class="btn btn-primary" href="mailto:itomota11@gmail.com">Email itomota11@gmail.com</a>
+            <button id="copy-email-btn" class="btn btn-secondary" type="button" data-email="itomota11@gmail.com">Copy Email</button>
+          </div>
+          <p class="copy-feedback" id="copy-feedback" role="status" aria-live="polite"></p>
+          <div class="social-links-row">
+            <a href="https://github.com/Tomota113" target="_blank" rel="noopener noreferrer">GitHub &#8599;</a>
+            <a href="https://www.linkedin.com/in/ibrahim-tomota-056756330" target="_blank" rel="noopener noreferrer">LinkedIn &#8599;</a>
+            <a href="https://huggingface.co/itomota11" target="_blank" rel="noopener noreferrer">HuggingFace &#8599;</a>
+            <a href="https://www.kaggle.com/ibrahimtomota" target="_blank" rel="noopener noreferrer">Kaggle &#8599;</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>&copy; <span id="year">2026</span> Ibrahim Modibo Tomota &middot; Bamako, Mali</p>
+      <p class="footer-note">Built with semantic HTML, Vanilla CSS &amp; JS &mdash; hosted on GitHub Pages.</p>
+    </div>
+  </footer>
+
+  <script>
+(function () {
+  "use strict";
+
+  const root = document.documentElement;
+  const themeToggle = document.getElementById("theme-toggle");
+  const themeLabel = document.getElementById("theme-label");
+
+  function applyTheme(theme) {
+    root.setAttribute("data-theme", theme);
+    if (themeToggle && themeLabel) {
+      const isDark = theme === "dark";
+      themeToggle.setAttribute("aria-pressed", String(isDark));
+      themeLabel.textContent = isDark ? "Light" : "Dark";
+    }
+  }
+
+  const savedTheme = (() => {
+    try {
+      return localStorage.getItem("imt-theme");
+    } catch (_) {
+      return null;
+    }
+  })();
+
+  if (savedTheme === "dark" || savedTheme === "light") {
+    applyTheme(savedTheme);
+  }
+
+  if (themeToggle) {
+    themeToggle.addEventListener("click", () => {
+      const next = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
+      applyTheme(next);
+      try {
+        localStorage.setItem("imt-theme", next);
+      } catch (_) {}
+    });
+  }
+
+  // Project filtering
+  const filterButtons = Array.from(document.querySelectorAll(".filter-btn"));
+  const projectCards = Array.from(document.querySelectorAll(".project-card"));
+  const filterStatus = document.getElementById("filter-status");
+
+  filterButtons.forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const category = btn.getAttribute("data-filter") || "all";
+
+      filterButtons.forEach((item) => {
+        const active = item === btn;
+        item.classList.toggle("is-active", active);
+        item.setAttribute("aria-pressed", String(active));
+      });
+
+      let visibleCount = 0;
+      projectCards.forEach((card) => {
+        const matches = category === "all" || card.getAttribute("data-category") === category;
+        card.hidden = !matches;
+        if (matches) visibleCount += 1;
+      });
+
+      if (filterStatus) {
+        filterStatus.textContent =
+          visibleCount === 1 ? "Showing 1 project" : `Showing ${visibleCount} projects`;
+      }
+    });
+  });
+
+  // Architecture drawer toggles
+  const drawerButtons = Array.from(document.querySelectorAll(".drawer-toggle"));
+  drawerButtons.forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const targetId = btn.getAttribute("aria-controls");
+      if (!targetId) return;
+      const drawer = document.getElementById(targetId);
+      if (!drawer) return;
+
+      const isExpanded = btn.getAttribute("aria-expanded") === "true";
+      const nextState = !isExpanded;
+      btn.setAttribute("aria-expanded", String(nextState));
+      drawer.hidden = !nextState;
+      btn.textContent = nextState ? "Hide Details" : "Architecture & Findings";
+    });
+  });
+
+  // Copy email button
+  const copyBtn = document.getElementById("copy-email-btn");
+  const copyFeedback = document.getElementById("copy-feedback");
+
+  if (copyBtn && copyFeedback) {
+    copyBtn.addEventListener("click", async () => {
+      const email = copyBtn.getAttribute("data-email") || "itomota11@gmail.com";
+      try {
+        await navigator.clipboard.writeText(email);
+        copyFeedback.textContent = `Copied ${email} to clipboard.`;
+      } catch (_) {
+        copyFeedback.textContent = `Direct email: ${email}`;
+      }
+      window.setTimeout(() => {
+        copyFeedback.textContent = "";
+      }, 3500);
+    });
+  }
+})();
+  </script>
+</body>
+</html>
